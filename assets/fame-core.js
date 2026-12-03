@@ -257,6 +257,7 @@
   Fame.writeQuotesCache = writeQuotesCache;
   Fame.getQuotes = getQuotes;
   Fame.getHealth = getHealth;
+  Fame.HEALTH_TTL_MS = HEALTH_TTL_MS;
   Fame.every = every;
 
   global.Fame = Fame;
