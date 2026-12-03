@@ -20,7 +20,6 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--emerald)}
 button,[role="button"],select,summary,input{ min-height:2.25rem }
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .status{display:flex;gap:10px;align-items:flex-start;background:#FFF7DB;border:1px solid #E8D48A;color:#5C4A00;border-radius:12px;padding:12px 14px;font-size:.9rem;margin:18px auto 0}
 @media(prefers-color-scheme:dark){.status{background:#2A2410;border-color:#5A4E1F;color:#F0D98A}}
@@ -250,7 +249,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
         <p class="operator-label">Solde de l'opérateur (Steve), affiché à titre d'exemple — ce n'est pas un solde client et aucun client ne doit s'y reconnaître</p>
         <p class="balance-amount">2,30&nbsp;$ <small>CA</small></p>
         <p class="balance-note">Tout l'argent passe par PayPal : WB1 ne détient aucun fonds elle-même. Ce solde est celui de ton compte PayPal, affiché ici comme solde de référence de ton compte WB1. Les fonds des clients, eux, sont déposés sur ce même PayPal et affichés séparément sur chaque profil client WB1, seulement après confirmation du dépôt (voir la section suivante).</p>
-        <p class="balance-pending"><span class="balance-pending-badge">En attente</span><strong>72,80&nbsp;€</strong><span class="balance-pending-note">Dépôt attendu — pas encore reçu, donc non inclus dans le solde ci-dessus.</span><span class="balance-pending-note">Étiquette : solde de l'opérateur (Steve), affiché à titre d'exemple — ce n'est pas un solde client et aucun client ne doit s'y reconnaître.</span><span class="balance-pending-note" id="deposit-live">Statut du dépôt : vérification en direct en cours…</span></p>
+        <p class="balance-pending"><span class="balance-pending-badge">En attente</span><strong>72,80&nbsp;€</strong><span class="balance-pending-note">Dépôt attendu — pas encore reçu, donc non inclus dans le solde ci-dessus.</span><span class="balance-pending-note" id="deposit-live">Statut du dépôt : vérification en direct en cours…</span></p>
       </div>
       <div class="balance-side">
         <span class="balance-badge">Source : PayPal</span>
@@ -262,12 +261,12 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
       <div>
         <p class="rating-label">Meilleure note reçue</p>
         <p class="rating-score">10/10</p>
-        <p class="rating-src">Testeur Performance — ronde de tests bêta R13 (5 testeurs IA). C'est la meilleure note individuelle reçue par WB1, pas une note globale.</p>
+        <p class="rating-src">Testeur Performance — tests bêta (5 testeurs IA). C'est la meilleure note individuelle reçue par WB1, pas une note globale.</p>
       </div>
       <div class="rating-avg">
-        <p class="rating-label">Moyenne de la ronde R13</p>
+        <p class="rating-label">Moyenne des 5 testeurs</p>
         <p class="rating-score">5,0<small>/10</small></p>
-        <p class="rating-src">Moyenne des 5 testeurs de la ronde R13 — affichée à côté pour que la meilleure note ne soit jamais confondue avec la moyenne de l'application.</p>
+        <p class="rating-src">Moyenne des 5 testeurs IA — affichée à côté pour que la meilleure note ne soit jamais confondue avec la moyenne de l'application.</p>
       </div>
     </div>
   </section>
@@ -293,14 +292,14 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
   </section>
 
   <section id="depots-clients" style="padding-top:28px">
-    <div class="sec-head"><span class="kicker">Dépôts clients · PayPal de l'opérateur</span><h2>Le client dépose sur le PayPal de Steve — ses fonds s'affichent sur son profil WB1</h2><p>La règle WB1 pour les comptes clients : pas de dépôt sur le PayPal de l'opérateur, pas de fonds affichés. Chaque client dépose son solde sur le PayPal de Steve, en indiquant son numéro de compte WB1 — et ses fonds WB1 n'apparaissent sur son profil client qu'après confirmation. Aujourd'hui, chaque étape du parcours est manuelle : Steve attribue le numéro de compte à la création du compte, rattache chaque dépôt au bon profil grâce au numéro indiqué, et met à jour les fonds du profil dès qu'un dépôt est confirmé. Serveur Cloudflare en ligne et PayPal configuré — la confirmation automatique des dépôts n'est pas encore branchée sur cette page — voir l'étape 04.</p></div>
+    <div class="sec-head"><span class="kicker">Dépôts clients · PayPal de l'opérateur</span><h2>Le client dépose sur le PayPal de Steve — ses fonds s'affichent sur son profil WB1</h2><p>La règle WB1 pour les comptes clients : pas de dépôt sur le PayPal de l'opérateur, pas de fonds affichés. Chaque client dépose son solde sur le PayPal de Steve, en indiquant son numéro de compte WB1 — et ses fonds WB1 n'apparaissent sur son profil client qu'après confirmation. Aujourd'hui, chaque étape du parcours est manuelle : Steve attribue le numéro de compte à la création du compte, rattache chaque dépôt au bon profil grâce au numéro indiqué, et met à jour les fonds du profil dès qu'un dépôt est confirmé — voir l'étape 04.</p></div>
     <div class="closed-note" role="note"><span aria-hidden="true">⚠️</span><span>Dépôts fermés jusqu'au lancement — n'envoyez rien pour l'instant.</span></div>
     <div class="deposit-grid">
       <div class="sec-list" style="grid-template-columns:1fr">
         <div class="sec-item"><span class="num">01</span><div><h3>Numéro de compte WB1 attribué à la création du compte</h3><p>À la création du compte client, Steve attribue un numéro de compte WB1 et l'écrit sur le profil du client. C'est l'identifiant unique qui servira à suivre tous ses dépôts. La génération automatique de ce numéro viendra avec le branchement automatique sur le serveur — elle n'est pas en place pour l'instant.</p></div></div>
         <div class="sec-item"><span class="num">02</span><div><h3>Le client dépose sur le PayPal de Steve</h3><p>Depuis son propre PayPal, le client envoie le montant de son solde au PayPal de Steve, l'opérateur de WB1, via le lien officiel qui servira au lancement : <strong>PayPal.me/thastevefame</strong> — lien non actif pour l'instant, les dépôts étant fermés (voir l'avis ci-dessus). Avec son dépôt, il indique son numéro de compte WB1 — celui écrit sur son profil client — pour que le dépôt soit relié au bon compte.</p><p style="margin-top:8px"><strong>Rappel :</strong> écrivez votre numéro de compte WB1 dans la note de l'envoi PayPal. Sans ce numéro, le dépôt ne peut pas être rattaché à votre profil WB1.</p></div></div>
         <div class="sec-item"><span class="num">03</span><div><h3>Suivi du dépôt, par numéro de compte</h3><p>Le dépôt est rattaché au profil portant le numéro de compte WB1 indiqué, sous le statut « en attente de confirmation » — jamais comme reçu. Le suivi se fait par numéro de compte ; la confirmation automatique n'étant pas encore branchée sur cette page, c'est Steve qui vérifie la correspondance dans son PayPal.</p></div></div>
-        <div class="sec-item"><span class="num">04</span><div><h3>Confirmation du dépôt : pas encore branchée sur cette page</h3><p>Aujourd'hui, Steve vérifie le dépôt directement dans son PayPal : montant reçu, expéditeur et numéro de compte WB1 indiqué. Cette page ne peut pas vérifier un dépôt PayPal toute seule. Serveur Cloudflare en ligne et PayPal configuré — la confirmation automatique des dépôts n'est pas encore branchée sur cette page. Sans confirmation, rien ne change sur le profil du client.</p></div></div>
+        <div class="sec-item"><span class="num">04</span><div><h3>Confirmation du dépôt : pas encore branchée sur cette page</h3><p>Aujourd'hui, Steve vérifie le dépôt directement dans son PayPal : montant reçu, expéditeur et numéro de compte WB1 indiqué. Cette page ne peut pas vérifier un dépôt PayPal toute seule, et la confirmation automatique n'est pas encore branchée. Sans confirmation, rien ne change sur le profil du client.</p></div></div>
         <div class="sec-item"><span class="num">05</span><div><h3>Fonds du profil mis à jour dès confirmation</h3><p>Dès qu'un dépôt est confirmé, Steve met à jour les fonds WB1 affichés sur le profil du client avec le montant confirmé — sur le bon profil, grâce au numéro de compte. La mise à jour automatique de ces fonds viendra avec le branchement automatique de la confirmation sur le serveur. Les fonds restent sur PayPal : WB1 ne détient rien.</p></div></div>
       </div>
       <div>
@@ -321,7 +320,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
           </div>
         </div>
         <div class="card-note" role="note">Carte non disponible — aucun partenariat bancaire signé.</div>
-        <div class="opt-note" role="note"><span aria-hidden="true">⏸️</span><span><strong>Aucun dépôt client n'est prétendu reçu — et tout est manuel pour l'instant.</strong> Tant que Steve n'a pas vérifié un dépôt dans son PayPal et confirmé qu'il correspond au numéro de compte WB1 indiqué, le dépôt reste « en attente de confirmation » et aucun fonds ne s'affiche sur le profil du client. Aucun solde client n'est inventé sur cette page. L'attribution des numéros, le suivi des dépôts et la mise à jour des profils se font aujourd'hui à la main par Steve ; leur automatisation est le fonctionnement prévu une fois le branchement PayPal configuré sur le serveur, mais pour l'instant cette page ne peut ni l'exécuter en direct, ni automatiser la confirmation d'un dépôt PayPal — Serveur Cloudflare en ligne et PayPal configuré — la confirmation automatique des dépôts n'est pas encore branchée sur cette page.</span></div>
+        <div class="opt-note" role="note"><span aria-hidden="true">⏸️</span><span><strong>Aucun dépôt client n'est prétendu reçu — et tout est manuel pour l'instant.</strong> Tant que Steve n'a pas vérifié un dépôt dans son PayPal et confirmé qu'il correspond au numéro de compte WB1 indiqué, le dépôt reste « en attente de confirmation » et aucun fonds ne s'affiche sur le profil du client. Aucun solde client n'est inventé sur cette page. L'attribution des numéros, le suivi des dépôts et la mise à jour des profils se font aujourd'hui à la main par Steve ; leur automatisation est le fonctionnement prévu une fois le branchement PayPal configuré sur le serveur, mais pour l'instant cette page ne peut ni l'exécuter en direct, ni automatiser la confirmation d'un dépôt PayPal.</span></div>
       </div>
     </div>
   </section>
@@ -450,7 +449,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
     <details><summary>Mon argent serait-il garanti ? <span aria-hidden="true">+</span></summary><p>Aucune garantie ne peut être promise à ce stade. La protection des dépôts dépendra de l'agrément et du cadre réglementaire obtenus avant le lancement — WB1 ne lancera aucun produit réel sans ce cadre.</p></details>
     <details><summary>Où se trouve mon argent avec WB1 ? <span aria-hidden="true">+</span></summary><p>Sur le PayPal de Steve, l'opérateur de WB1. Les clients déposent leur solde sur son PayPal, en indiquant leur numéro de compte WB1 : les fonds restent chez PayPal, WB1 ne détient aucun fonds elle-même. Le statut de ce solde est revérifié en direct auprès du serveur WB1 à chaque visite, mais le serveur ne publie pas le solde PayPal lui-même : le montant affiché reste celui déclaré par l'opérateur.</p></details>
     <details><summary>Comment mon dépôt apparaît-il sur mon profil WB1 ? <span aria-hidden="true">+</span></summary><p>En quatre temps : 1) à la création de votre compte, un numéro de compte WB1 vous est attribué et écrit sur votre profil ; 2) vous déposez votre solde sur le PayPal de Steve en indiquant ce numéro avec votre dépôt, ce qui permet de le relier à votre compte ; 3) le dépôt est suivi par numéro de compte, sous le statut « en attente de confirmation » ; 4) dès que le dépôt est confirmé, Steve met à jour les fonds WB1 affichés sur votre profil avec le montant confirmé. Avant la confirmation, aucun montant ne s'affiche comme reçu.</p></details>
-    <details><summary>La confirmation de mon dépôt est-elle automatique ? <span aria-hidden="true">+</span></summary><p>Non. Aujourd'hui, l'attribution des numéros de compte, le suivi des dépôts par numéro et la mise à jour des profils dès confirmation sont faits à la main par Steve. Serveur Cloudflare en ligne et PayPal configuré — la confirmation automatique des dépôts n'est pas encore branchée sur cette page : pour l'instant, Steve vérifie chaque dépôt dans son PayPal et le confirme, et cette page ne prétend pas que le branchement automatique est déjà en place.</p></details>
+    <details><summary>La confirmation de mon dépôt est-elle automatique ? <span aria-hidden="true">+</span></summary><p>Non. Aujourd'hui, l'attribution des numéros de compte, le suivi des dépôts par numéro et la mise à jour des profils dès confirmation sont faits à la main par Steve : il vérifie chaque dépôt dans son PayPal et le confirme, et cette page ne prétend pas que le branchement automatique est déjà en place.</p></details>
     <details><summary>WB1 verse-t-elle des intérêts ? À quel taux ? <span aria-hidden="true">+</span></summary><p>Le modèle visé calcule les intérêts à partir des frais d'abonnements : 100 % du surplus de chaque période — frais d'abonnements encaissés moins coûts réels et réserve — réparti au prorata des soldes et versé via PayPal. Il n'y a aucun taux fixe ni garanti, puisque le montant dépend des frais d'abonnements réellement encaissés — WB1 n'invente pas de taux. Sans surplus sur une période, les intérêts de cette période sont de zéro.</p></details>
     <details><summary>L'auto-investissement via MarketPulse fonctionne-t-il déjà ? <span aria-hidden="true">+</span></summary><p>Non. Les interrupteurs montrés sur cette page sont des options futures, pas un produit existant : ils sont désactivés et inactifs, car MarketPulse ne peut pas encore envoyer d'ordres réels, faute de connexion d'exécution. Ils ne deviendront un produit réel que lorsqu'une vraie connexion existera, avec vos limites réelles définies à l'avance — d'ici là, aucun ordre n'est envoyé et aucun rendement n'est simulé.</p></details>
     <details><summary>Quel est le rôle d'OMEGA AI dans WB1 ? <span aria-hidden="true">+</span></summary><p>OMEGA AI est le cœur maître des 6 applications Fame Software. Pour WB1, son rôle visé est la surveillance anti-fraude, l'analyse des risques et l'assistance client — toujours sous contrôle humain pour les décisions sensibles.</p></details>
@@ -490,15 +489,8 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
     {key:'principal',label:'serveur principal',base:'https://fame-server.thastevefame.workers.dev'},
     {key:'secours',label:'serveur de secours',base:'https://fame-server-backup.thastevefame.workers.dev'}
   ];
-  var conn={servers:SERVERS,used:null,listeners:[]};
+  var conn={servers:SERVERS,used:null};
   window.WB1_CONN=conn;
-  function notify(){
-    conn.listeners.slice().forEach(function(fn){try{fn(conn.used);}catch(e){}});
-  }
-  window.wb1OnServerUsed=function(fn){
-    conn.listeners.push(fn);
-    if(conn.used){fn(conn.used);}
-  };
   function attempt(i,path,opts,timeoutMs,primaryOnly){
     var ctrl=('AbortController' in window)?new AbortController():null;
     var timer=null;
@@ -509,7 +501,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
     return fetch(SERVERS[i].base+path,o).then(function(r){
       if(timer){clearTimeout(timer);}
       if(r.status>=500 && canFailover){return attempt(i+1,path,opts,timeoutMs,primaryOnly);}
-      conn.used=SERVERS[i];notify();
+      conn.used=SERVERS[i];
       return {response:r,server:SERVERS[i]};
     }).catch(function(err){
       if(timer){clearTimeout(timer);}
