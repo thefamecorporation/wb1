@@ -193,6 +193,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
 </style>
 </head>
 <body>
+<noscript><div class="wrap"><div class="status" role="note"><b>JavaScript requis</b><span>Sans JavaScript, cette page affiche uniquement ses informations statiques : la vérification du statut du serveur, le statut du dépôt et la consultation de votre dossier nécessitent JavaScript.</span></div></div></noscript>
 <div class="wrap">
   <div class="notbank" role="note"><strong>⚠ WB1 n'est pas une banque.</strong>WB1 n'est pas un établissement bancaire agréé et ne détient aucun argent : tous les fonds sont chez PayPal. Cette page ne demande jamais de mot de passe bancaire ni d'identifiants financiers.</div>
 
@@ -274,6 +275,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
   <section id="connexion" style="padding-top:28px">
     <div class="sec-head"><span class="kicker">Retrouver votre dossier</span><h2>Votre dossier WB1, via le serveur</h2><p>Entrez votre numéro de compte WB1 et votre jeton de référence : le jeton est simplement une référence locale qui sert à retrouver votre dossier — ce n'est ni un mot de passe bancaire ni un identifiant PayPal, et cette page ne demande jamais de mot de passe bancaire ni d'identifiants financiers. Le numéro et le jeton sont envoyés au serveur WB1 — le jeton dans l'en-tête X-Account-Token — pour afficher votre dossier. Rien n'est conservé sur cette page.</p></div>
     <div class="notbank notbank-form" role="note"><strong>⚠ WB1 n'est pas une banque.</strong>WB1 n'est pas un établissement bancaire agréé et ne détient aucun argent : tous les fonds sont chez PayPal. Le formulaire ci-dessous ne sert qu'à retrouver un dossier — ne saisissez jamais ici un mot de passe bancaire ou des identifiants financiers.</div>
+    <div class="status" role="note" style="margin:0 0 16px"><b>Prochaine étape</b><span>Une fois votre dossier affiché, vérifiez que les fonds et le statut du dépôt correspondent à votre envoi PayPal ; si le dépôt est toujours « en attente de confirmation », aucune autre action n'est requise de votre part — attendez la confirmation de Steve dans son PayPal, et ne renvoyez pas un second dépôt.</span></div>
     <div class="card">
       <form id="wb1-login-form" class="login-form" autocomplete="off">
         <div class="login-fields">
@@ -516,17 +518,26 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
 })();
 </script>
 <script>
+/* Santé du serveur — un seul check() pour tout : pastille de statut, panneau
+   connecteurs et synchronisation du solde. Le serveur n'expose aucun endpoint
+   public de solde PayPal ni de confirmation automatique de dépôt accessible
+   sans secret admin : la page revérifie donc en direct, via /api/health, que
+   le serveur est en ligne et que PayPal y est configuré, et affiche le statut
+   du dépôt en direct. Les montants affichés restent ceux déclarés par
+   l'opérateur — jamais recalculés ni inventés. */
 (function(){
   var dot=document.getElementById('server-health-dot');
   var txt=document.getElementById('server-health-text');
   if(!dot||!txt){return;}
-  var CACHE_MS=5*60*1000; /* cache mémoire de 5 minutes */
-  var lastOk=null, lastAt=0, inFlight=false, lastServer=null;
+  var lastOk=null, inFlight=false, lastServer=null;
   var active=document.getElementById('conn-active');
   var dotMain=document.getElementById('conn-dot-main');
   var dotBackup=document.getElementById('conn-dot-backup');
   var stateMain=document.getElementById('conn-state-main');
   var stateBackup=document.getElementById('conn-state-backup');
+  var sync=document.getElementById('balance-sync');
+  var live=document.getElementById('balance-live');
+  var dep=document.getElementById('deposit-live');
   function stamp(){
     try{return new Date().toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}
   }
@@ -550,14 +561,36 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
       :('Injoignable lors de la vérification de '+stamp()+' — principal et secours essayés');
     renderPanel();
   }
+  function renderBalance(ok,paypalConfigured){
+    if(!sync){return;}
+    var t=stamp();
+    if(ok&&paypalConfigured){
+      sync.textContent='Serveur en ligne et PayPal configuré côté serveur — vérifié à '+t+'. Le serveur ne publie pas le solde PayPal en direct : le montant affiché reste le solde déclaré par l\u2019opérateur.';
+      if(live){live.textContent='Dernière vérification : '+t+' — serveur en ligne';}
+      if(dep){dep.textContent='Statut du dépôt en direct (vérifié à '+t+') : toujours en attente de confirmation — aucun endpoint public de confirmation automatique n\u2019est accessible sans secret admin, la confirmation reste faite par Steve dans son PayPal.';}
+    }else if(ok){
+      sync.textContent='Serveur en ligne — vérifié à '+t+', mais PayPal n\u2019y apparaît pas configuré. Le montant affiché reste le solde déclaré par l\u2019opérateur.';
+      if(live){live.textContent='Dernière vérification : '+t+' — PayPal non confirmé côté serveur';}
+      if(dep){dep.textContent='Statut du dépôt en direct (vérifié à '+t+') : en attente de confirmation par Steve dans son PayPal.';}
+    }else{
+      sync.textContent='Serveur injoignable lors de la vérification de '+t+' — le montant affiché reste le dernier solde déclaré par l\u2019opérateur.';
+      if(live){live.textContent='Dernière vérification : '+t+' — serveur injoignable';}
+      if(dep){dep.textContent='Statut du dépôt : en attente de confirmation (serveur injoignable à '+t+', dernier statut connu conservé).';}
+    }
+  }
   function check(){
-    var now=Date.now();
-    if(lastOk!==null && (now-lastAt)<CACHE_MS){render();return;} /* servi par le cache mémoire */
     if(inFlight){return;}
     inFlight=true;
     window.wb1Fetch('/api/health',null,8000)
-      .then(function(res){lastOk=!!res.response.ok;lastServer=res.server;lastAt=Date.now();inFlight=false;render();})
-      .catch(function(){lastOk=false;lastServer=null;lastAt=Date.now();inFlight=false;render();});
+      .then(function(res){
+        return res.response.json().catch(function(){return null;}).then(function(data){
+          inFlight=false;
+          lastOk=!!res.response.ok;lastServer=res.server;
+          render();
+          renderBalance(res.response.ok,!!(data&&data.paypal_configured));
+        });
+      })
+      .catch(function(){lastOk=false;lastServer=null;inFlight=false;render();renderBalance(false,false);});
   }
   check();
   /* Re-vérification toutes les 60 s, seulement si l'onglet est visible */
@@ -643,60 +676,6 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
       .catch(function(){
         say('Serveur WB1 injoignable pour l\u2019instant. Réessayez plus tard.',true);
       });
-  });
-})();
-</script>
-<script>
-/* Synchro en direct du bloc solde et du statut du dépôt.
-   Le serveur n'expose aucun endpoint public de solde PayPal ni de confirmation
-   automatique de dépôt accessible sans secret admin : la page revérifie donc
-   en direct, via /api/health, que le serveur est en ligne et que PayPal y est
-   configuré, et affiche le statut du dépôt en direct. Les montants affichés
-   restent ceux déclarés par l'opérateur — jamais recalculés ni inventés. */
-(function(){
-  var sync=document.getElementById('balance-sync');
-  var live=document.getElementById('balance-live');
-  var dep=document.getElementById('deposit-live');
-  if(!sync||!window.wb1Fetch){return;}
-  var inFlight=false;
-  function stamp(){
-    try{return new Date().toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}
-  }
-  function check(){
-    if(inFlight){return;}
-    inFlight=true;
-    window.wb1Fetch('/api/health',null,8000)
-      .then(function(res){
-        return res.response.json().catch(function(){return null;}).then(function(data){
-          inFlight=false;
-          var t=stamp();
-          if(res.response.ok&&data&&data.paypal_configured){
-            sync.textContent='Serveur en ligne et PayPal configuré côté serveur — vérifié à '+t+'. Le serveur ne publie pas le solde PayPal en direct : le montant affiché reste le solde déclaré par l\u2019opérateur.';
-            if(live){live.textContent='Dernière vérification : '+t+' — serveur en ligne';}
-            if(dep){dep.textContent='Statut du dépôt en direct (vérifié à '+t+') : toujours en attente de confirmation — aucun endpoint public de confirmation automatique n\u2019est accessible sans secret admin, la confirmation reste faite par Steve dans son PayPal.';}
-          }else if(res.response.ok){
-            sync.textContent='Serveur en ligne — vérifié à '+t+', mais PayPal n\u2019y apparaît pas configuré. Le montant affiché reste le solde déclaré par l\u2019opérateur.';
-            if(live){live.textContent='Dernière vérification : '+t+' — PayPal non confirmé côté serveur';}
-            if(dep){dep.textContent='Statut du dépôt en direct (vérifié à '+t+') : en attente de confirmation par Steve dans son PayPal.';}
-          }else{
-            throw new Error('health');
-          }
-        });
-      })
-      .catch(function(){
-        inFlight=false;
-        var t=stamp();
-        sync.textContent='Serveur injoignable lors de la vérification de '+t+' — le montant affiché reste le dernier solde déclaré par l\u2019opérateur.';
-        if(live){live.textContent='Dernière vérification : '+t+' — serveur injoignable';}
-        if(dep){dep.textContent='Statut du dépôt : en attente de confirmation (serveur injoignable à '+t+', dernier statut connu conservé).';}
-      });
-  }
-  check();
-  setInterval(function(){
-    if(document.visibilityState==='visible'){check();}
-  },60000);
-  document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState==='visible'){check();}
   });
 })();
 </script>
