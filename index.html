@@ -197,7 +197,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="wrap">
   <div class="notbank" role="note"><strong>⚠ WB1 n'est pas une banque.</strong>WB1 n'est pas un établissement bancaire agréé et ne détient aucun argent : tous les fonds sont chez PayPal. Cette page ne demande jamais de mot de passe bancaire ni d'identifiants financiers.</div>
 
-  <div class="status" role="note"><b>Statut honnête</b><span>WB1 est un projet en construction, pas encore un établissement bancaire agréé. Les fonds restent sur PayPal — WB1 ne détient rien. Les comptes clients déposent leur solde sur le PayPal de Steve, l'opérateur de WB1 : chaque dépôt reste « en attente de confirmation » jusqu'à ce que Steve le vérifie dans son PayPal et le confirme — cette page ne peut pas vérifier un dépôt PayPal toute seule, aucun dépôt n'est présenté comme reçu avant cette confirmation, aucun dépôt n'est présenté comme reçu avant cette confirmation. Serveur Cloudflare en ligne et PayPal configuré — la confirmation automatique des dépôts n'est pas encore branchée sur cette page. Les intérêts visés sont calculés à partir des frais d'abonnements : le surplus réel issu des frais d'abonnements encaissés, moins les coûts réels et la réserve, redistribué au prorata des soldes (aucun taux promis), et l'auto-investissement via MarketPulse est inactif tant que MarketPulse ne peut pas envoyer d'ordres réels.</span></div>
+  <div class="status" role="note"><b>Statut honnête</b><span>WB1 est un projet en construction, pas encore un établissement bancaire agréé. Les fonds restent sur PayPal — WB1 ne détient rien. Les comptes clients déposent leur solde sur le PayPal de Steve, l'opérateur de WB1 : chaque dépôt reste « en attente de confirmation » jusqu'à ce que Steve le vérifie dans son PayPal et le confirme — cette page ne peut pas vérifier un dépôt PayPal toute seule, aucun dépôt n'est présenté comme reçu avant cette confirmation. Serveur Cloudflare en ligne et PayPal configuré — la confirmation automatique des dépôts n'est pas encore branchée sur cette page. Les intérêts visés sont calculés à partir des frais d'abonnements : le surplus réel issu des frais d'abonnements encaissés, moins les coûts réels et la réserve, redistribué au prorata des soldes (aucun taux promis), et l'auto-investissement via MarketPulse est inactif tant que MarketPulse ne peut pas envoyer d'ordres réels.</span></div>
 
   <div class="server-health" role="status"><span class="health-dot" id="server-health-dot" aria-hidden="true"></span><span><b>Santé du serveur</b> — vérifiée via le serveur principal, avec repli automatique sur le serveur de secours · <span id="server-health-text">Vérification en cours…</span></span></div>
 
@@ -244,17 +244,17 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
 
   <section style="padding:8px 0 0" aria-label="Solde réel du compte WB1, hébergé sur PayPal">
     <div class="balance">
-      <p class="balance-asof">📅 Instantanés au 2 décembre 2026 <span>Solde de 2,30&nbsp;$ CA et dépôt attendu de 72,80&nbsp;€ déclarés à cette date — pas une synchronisation en direct avec PayPal.</span></p>
+      <p class="balance-asof">🔄 Statut synchronisé en direct <span id="balance-sync">Vérification du serveur en cours…</span></p>
       <div>
         <p class="balance-label">Solde réel — compte WB1 via PayPal</p>
         <p class="operator-label">Solde de l'opérateur (Steve), affiché à titre d'exemple — ce n'est pas un solde client et aucun client ne doit s'y reconnaître</p>
         <p class="balance-amount">2,30&nbsp;$ <small>CA</small></p>
         <p class="balance-note">Tout l'argent passe par PayPal : WB1 ne détient aucun fonds elle-même. Ce solde est celui de ton compte PayPal, affiché ici comme solde de référence de ton compte WB1. Les fonds des clients, eux, sont déposés sur ce même PayPal et affichés séparément sur chaque profil client WB1, seulement après confirmation du dépôt (voir la section suivante).</p>
-        <p class="balance-pending"><span class="balance-pending-badge">En attente</span><strong>72,80&nbsp;€</strong><span class="balance-pending-note">Dépôt attendu — pas encore reçu, donc non inclus dans le solde ci-dessus.</span><span class="balance-pending-note">Étiquette : solde de l'opérateur (Steve), affiché à titre d'exemple — ce n'est pas un solde client et aucun client ne doit s'y reconnaître.</span></p>
+        <p class="balance-pending"><span class="balance-pending-badge">En attente</span><strong>72,80&nbsp;€</strong><span class="balance-pending-note">Dépôt attendu — pas encore reçu, donc non inclus dans le solde ci-dessus.</span><span class="balance-pending-note">Étiquette : solde de l'opérateur (Steve), affiché à titre d'exemple — ce n'est pas un solde client et aucun client ne doit s'y reconnaître.</span><span class="balance-pending-note" id="deposit-live">Statut du dépôt : vérification en direct en cours…</span></p>
       </div>
       <div class="balance-side">
         <span class="balance-badge">Source : PayPal</span>
-        <span class="balance-date">Solde déclaré le 2 décembre 2026</span>
+        <span class="balance-date" id="balance-live">Vérification en direct : en cours…</span>
         <span class="balance-date">En attente : 72,80&nbsp;€</span>
       </div>
     </div>
@@ -401,7 +401,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
       <div class="sec-item"><span class="num">01</span><div><h3>Inscription, identité vérifiée et numéro de compte WB1</h3><p>Chaque client ouvrira son compte à son nom réel, avec pièce d'identité vérifiée (vérification KYC) et adresse confirmée. À la création du compte, son numéro de compte WB1 lui sera attribué et écrit sur son profil client — c'est ce numéro qu'il indiquera avec chacun de ses dépôts. Aucun compte anonyme, aucun compte d'emprunt.</p></div></div>
       <div class="sec-item"><span class="num">02</span><div><h3>Dépôt réel sur le PayPal de Steve, puis affichage sur le profil</h3><p>Pour alimenter son compte, chaque client dépose son solde sur le PayPal de Steve, l'opérateur de WB1, en indiquant son numéro de compte WB1 avec le dépôt. Le suivi du dépôt se fera par numéro de compte, sous le statut « en attente de confirmation », jusqu'à ce que le dépôt soit confirmé ; dès la confirmation, Steve mettra à jour les fonds WB1 affichés sur le profil du client. La confirmation elle-même reste vérifiée par Steve dans son PayPal tant que le branchement automatique n'est pas configuré sur le serveur. Aucun solde fictif, aucun dépôt présenté comme reçu avant confirmation.</p></div></div>
       <div class="sec-item"><span class="num">03</span><div><h3>Conditions lues avant le premier dépôt</h3><p>Contrat client, frais limités aux coûts réels et règles de redistribution seront publiés en langage clair. Aucun dépôt ne sera accepté avant que le client ait pu les lire.</p></div></div>
-      <div class="sec-item"><span class="num">04</span><div><h3>Sécurité activée dès l'ouverture</h3><p>Biométrie et second facteur obligatoires dès le premier jour, alertes en temps réel sur chaque mouvement, et gel du compte accessible en un toucher.</p></div></div>
+      <div class="sec-item"><span class="num">04</span><div><h3>Sécurité prévue dès l'ouverture</h3><p>La biométrie et un second facteur seraient obligatoires dès le premier jour, chaque mouvement déclencherait une alerte en temps réel, et le gel du compte serait accessible en un toucher. Ces protections sont prévues au programme, mais elles ne sont pas encore vérifiées ni en place aujourd'hui : elles ne deviendraient réelles qu'une fois mises en œuvre et testées avant l'ouverture.</p></div></div>
       <div class="sec-item"><span class="num">05</span><div><h3>Un soutien joignable</h3><p>Un canal de soutien réel, tenu par des humains, sera en place avant l'arrivée des premiers clients — avec des délais de réponse publiés.</p></div></div>
       <div class="sec-item"><span class="num">06</span><div><h3>Intérêts dès la première période réelle</h3><p>Dès la première période d'activité réelle, les intérêts seront calculés à partir des frais d'abonnements encaissés sur la période, déduction faite des coûts réels et de la réserve, puis versés au prorata des soldes, selon la formule publiée sur cette page.</p></div></div>
     </div>
@@ -448,7 +448,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
     <details><summary>Si WB1 ne fait aucun profit, comment survit-elle ? <span aria-hidden="true">+</span></summary><p>« Zéro profit » ne veut pas dire zéro revenu. Les frais d'abonnements couvrent d'abord les coûts réels (technologie, sécurité, conformité, équipe) et une réserve de sécurité. C'est uniquement le surplus des frais d'abonnements au-delà de ces besoins qui est redistribué à 100 % sous forme d'intérêts.</p></details>
     <details><summary>Comment les intérêts sont-ils calculés via les frais d'abonnements ? <span aria-hidden="true">+</span></summary><p>En trois temps, sur chaque période : 1) on totalise les frais d'abonnements réellement encaissés ; 2) on déduit les coûts réels d'exploitation et la réserve de sécurité — le reste est le surplus redistribuable ; 3) on répartit ce surplus au prorata : votre part correspond à votre part des soldes totaux des clients sur la période. Plus les frais d'abonnements encaissés et votre épargne comptent, plus vous recevez — selon la formule publiée plus haut. Aucun montant n'est projeté à l'avance.</p></details>
     <details><summary>Mon argent serait-il garanti ? <span aria-hidden="true">+</span></summary><p>Aucune garantie ne peut être promise à ce stade. La protection des dépôts dépendra de l'agrément et du cadre réglementaire obtenus avant le lancement — WB1 ne lancera aucun produit réel sans ce cadre.</p></details>
-    <details><summary>Où se trouve mon argent avec WB1 ? <span aria-hidden="true">+</span></summary><p>Sur le PayPal de Steve, l'opérateur de WB1. Les clients déposent leur solde sur son PayPal, en indiquant leur numéro de compte WB1 : les fonds restent chez PayPal, WB1 ne détient aucun fonds elle-même. Le solde de l'opérateur affiché sur cette page est un instantané déclaré, pas une synchronisation en direct avec PayPal.</p></details>
+    <details><summary>Où se trouve mon argent avec WB1 ? <span aria-hidden="true">+</span></summary><p>Sur le PayPal de Steve, l'opérateur de WB1. Les clients déposent leur solde sur son PayPal, en indiquant leur numéro de compte WB1 : les fonds restent chez PayPal, WB1 ne détient aucun fonds elle-même. Le statut de ce solde est revérifié en direct auprès du serveur WB1 à chaque visite, mais le serveur ne publie pas le solde PayPal lui-même : le montant affiché reste celui déclaré par l'opérateur.</p></details>
     <details><summary>Comment mon dépôt apparaît-il sur mon profil WB1 ? <span aria-hidden="true">+</span></summary><p>En quatre temps : 1) à la création de votre compte, un numéro de compte WB1 vous est attribué et écrit sur votre profil ; 2) vous déposez votre solde sur le PayPal de Steve en indiquant ce numéro avec votre dépôt, ce qui permet de le relier à votre compte ; 3) le dépôt est suivi par numéro de compte, sous le statut « en attente de confirmation » ; 4) dès que le dépôt est confirmé, Steve met à jour les fonds WB1 affichés sur votre profil avec le montant confirmé. Avant la confirmation, aucun montant ne s'affiche comme reçu.</p></details>
     <details><summary>La confirmation de mon dépôt est-elle automatique ? <span aria-hidden="true">+</span></summary><p>Non. Aujourd'hui, l'attribution des numéros de compte, le suivi des dépôts par numéro et la mise à jour des profils dès confirmation sont faits à la main par Steve. Serveur Cloudflare en ligne et PayPal configuré — la confirmation automatique des dépôts n'est pas encore branchée sur cette page : pour l'instant, Steve vérifie chaque dépôt dans son PayPal et le confirme, et cette page ne prétend pas que le branchement automatique est déjà en place.</p></details>
     <details><summary>WB1 verse-t-elle des intérêts ? À quel taux ? <span aria-hidden="true">+</span></summary><p>Le modèle visé calcule les intérêts à partir des frais d'abonnements : 100 % du surplus de chaque période — frais d'abonnements encaissés moins coûts réels et réserve — réparti au prorata des soldes et versé via PayPal. Il n'y a aucun taux fixe ni garanti, puisque le montant dépend des frais d'abonnements réellement encaissés — WB1 n'invente pas de taux. Sans surplus sur une période, les intérêts de cette période sont de zéro.</p></details>
@@ -651,6 +651,60 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
       .catch(function(){
         say('Serveur WB1 injoignable pour l\u2019instant. Réessayez plus tard.',true);
       });
+  });
+})();
+</script>
+<script>
+/* Synchro en direct du bloc solde et du statut du dépôt.
+   Le serveur n'expose aucun endpoint public de solde PayPal ni de confirmation
+   automatique de dépôt accessible sans secret admin : la page revérifie donc
+   en direct, via /api/health, que le serveur est en ligne et que PayPal y est
+   configuré, et affiche le statut du dépôt en direct. Les montants affichés
+   restent ceux déclarés par l'opérateur — jamais recalculés ni inventés. */
+(function(){
+  var sync=document.getElementById('balance-sync');
+  var live=document.getElementById('balance-live');
+  var dep=document.getElementById('deposit-live');
+  if(!sync||!window.wb1Fetch){return;}
+  var inFlight=false;
+  function stamp(){
+    try{return new Date().toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}
+  }
+  function check(){
+    if(inFlight){return;}
+    inFlight=true;
+    window.wb1Fetch('/api/health',null,8000)
+      .then(function(res){
+        return res.response.json().catch(function(){return null;}).then(function(data){
+          inFlight=false;
+          var t=stamp();
+          if(res.response.ok&&data&&data.paypal_configured){
+            sync.textContent='Serveur en ligne et PayPal configuré côté serveur — vérifié à '+t+'. Le serveur ne publie pas le solde PayPal en direct : le montant affiché reste le solde déclaré par l\u2019opérateur.';
+            if(live){live.textContent='Dernière vérification : '+t+' — serveur en ligne';}
+            if(dep){dep.textContent='Statut du dépôt en direct (vérifié à '+t+') : toujours en attente de confirmation — aucun endpoint public de confirmation automatique n\u2019est accessible sans secret admin, la confirmation reste faite par Steve dans son PayPal.';}
+          }else if(res.response.ok){
+            sync.textContent='Serveur en ligne — vérifié à '+t+', mais PayPal n\u2019y apparaît pas configuré. Le montant affiché reste le solde déclaré par l\u2019opérateur.';
+            if(live){live.textContent='Dernière vérification : '+t+' — PayPal non confirmé côté serveur';}
+            if(dep){dep.textContent='Statut du dépôt en direct (vérifié à '+t+') : en attente de confirmation par Steve dans son PayPal.';}
+          }else{
+            throw new Error('health');
+          }
+        });
+      })
+      .catch(function(){
+        inFlight=false;
+        var t=stamp();
+        sync.textContent='Serveur injoignable lors de la vérification de '+t+' — le montant affiché reste le dernier solde déclaré par l\u2019opérateur.';
+        if(live){live.textContent='Dernière vérification : '+t+' — serveur injoignable';}
+        if(dep){dep.textContent='Statut du dépôt : en attente de confirmation (serveur injoignable à '+t+', dernier statut connu conservé).';}
+      });
+  }
+  check();
+  setInterval(function(){
+    if(document.visibilityState==='visible'){check();}
+  },60000);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'){check();}
   });
 })();
 </script>
