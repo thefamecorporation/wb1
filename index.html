@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>WB1 — La banque via PayPal qui ne garde rien</title>
+<title>WB1 — Pas une banque : vos fonds restent chez PayPal</title>
 <style>
 :root{
   --bg:#F6F7F5; --surface:#FFFFFF; --surface2:#EEF2EF; --ink:#0A1A2F; --muted:#5B6B7F; --line:#DCE3DE;
@@ -25,6 +25,11 @@ button,[role="button"],select,summary,input{ min-height:2.25rem }
 .status{display:flex;gap:10px;align-items:flex-start;background:#FFF7DB;border:1px solid #E8D48A;color:#5C4A00;border-radius:12px;padding:12px 14px;font-size:.9rem;margin:18px auto 0}
 @media(prefers-color-scheme:dark){.status{background:#2A2410;border-color:#5A4E1F;color:#F0D98A}}
 .status b{white-space:nowrap}
+/* Avertissement « pas une banque » — très visible, en haut et avant le formulaire */
+.notbank{background:#FDECEA;border:3px solid #C0392B;color:#7A1F16;border-radius:14px;padding:18px 20px;font-size:1.12rem;line-height:1.5;margin:18px auto 0}
+.notbank strong{display:block;font-size:1.3rem;letter-spacing:-.01em;margin-bottom:4px}
+@media(prefers-color-scheme:dark){.notbank{background:#3A1712;border-color:#E5736A;color:#F8CFC9}}
+.notbank-form{margin:0 0 16px}
 /* Santé du serveur — vérifiée via le serveur Cloudflare */
 .server-health{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.9rem;color:var(--muted);margin:10px auto 0}
 .server-health b{color:var(--ink);white-space:nowrap}
@@ -177,18 +182,20 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
 </head>
 <body>
 <div class="wrap">
+  <div class="notbank" role="note"><strong>⚠ WB1 n'est pas une banque.</strong>WB1 n'est pas un établissement bancaire agréé et ne détient aucun argent : tous les fonds sont chez PayPal. Cette page ne demande jamais de mot de passe bancaire ni d'identifiants financiers.</div>
+
   <div class="status" role="note"><b>Statut honnête</b><span>WB1 est un projet en construction, pas encore un établissement bancaire agréé. Les fonds restent sur PayPal — WB1 ne détient rien. Les comptes clients déposent leur solde sur le PayPal de Steve, l'opérateur de WB1 : chaque dépôt reste « en attente de confirmation » jusqu'à ce que Steve le vérifie dans son PayPal et le confirme — cette page ne peut pas vérifier un dépôt PayPal toute seule, aucun dépôt n'est présenté comme reçu avant cette confirmation, aucun dépôt n'est présenté comme reçu avant cette confirmation. Serveur Cloudflare en ligne et PayPal configuré — la confirmation automatique des dépôts n'est pas encore branchée sur cette page. Les intérêts visés sont calculés à partir des frais d'abonnements : le surplus réel issu des frais d'abonnements encaissés, moins les coûts réels et la réserve, redistribué au prorata des soldes (aucun taux promis), et l'auto-investissement via MarketPulse est inactif tant que MarketPulse ne peut pas envoyer d'ordres réels.</span></div>
 
   <div class="server-health" role="status"><span class="health-dot" id="server-health-dot" aria-hidden="true"></span><span><b>Santé du serveur</b> — vérifiée via le serveur Cloudflare · <span id="server-health-text">Vérification en cours…</span></span></div>
 
   <div class="hero">
     <div>
-      <span class="kicker">Banque via PayPal · Zéro profit</span>
+      <span class="kicker">Suivi de dossiers · Fonds chez PayPal · Zéro profit</span>
       <h1>La banque qui ne garde <em>rien pour elle.</em></h1>
       <p class="lead">WB1 fonctionne via PayPal : chaque client dépose son solde sur le PayPal de Steve, l'opérateur de WB1, et ses fonds WB1 s'affichent ensuite sur son profil client WB1 — seulement après que Steve a vérifié le dépôt dans son PayPal et l'a confirmé. WB1 ne détient aucun fonds. En échange, elle vise une sécurité renforcée, calcule ses intérêts à partir des frais d'abonnements — le surplus réel des abonnements, une fois les coûts et la réserve déduits, est redistribué aux clients — et proposera l'investissement automatique via MarketPulse.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#conditions">Voir les conditions du lancement réel</a>
-        <a class="btn btn-ghost" href="#connexion">Connexion client</a>
+        <a class="btn btn-ghost" href="#connexion">Retrouver mon dossier</a>
         <a class="btn btn-ghost" href="#depots-clients">Les dépôts clients via PayPal</a>
         <a class="btn btn-ghost" href="#interets">Les intérêts</a>
         <a class="btn btn-ghost" href="#auto-invest">L'auto-invest via MarketPulse</a>
@@ -246,18 +253,19 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
   </section>
 
   <section id="connexion" style="padding-top:28px">
-    <div class="sec-head"><span class="kicker">Connexion client</span><h2>Votre compte WB1, via le serveur</h2><p>Entrez votre numéro de compte WB1 et votre jeton d'accès : ils sont envoyés au serveur WB1 — le jeton dans l'en-tête X-Account-Token — pour afficher votre compte. Rien n'est conservé sur cette page.</p></div>
+    <div class="sec-head"><span class="kicker">Retrouver votre dossier</span><h2>Votre dossier WB1, via le serveur</h2><p>Entrez votre numéro de compte WB1 et votre jeton de référence : le jeton est simplement une référence locale qui sert à retrouver votre dossier — ce n'est ni un mot de passe bancaire ni un identifiant PayPal, et cette page ne demande jamais de mot de passe bancaire ni d'identifiants financiers. Le numéro et le jeton sont envoyés au serveur WB1 — le jeton dans l'en-tête X-Account-Token — pour afficher votre dossier. Rien n'est conservé sur cette page.</p></div>
+    <div class="notbank notbank-form" role="note"><strong>⚠ WB1 n'est pas une banque.</strong>WB1 n'est pas un établissement bancaire agréé et ne détient aucun argent : tous les fonds sont chez PayPal. Le formulaire ci-dessous ne sert qu'à retrouver un dossier — ne saisissez jamais ici un mot de passe bancaire ou des identifiants financiers.</div>
     <div class="card">
       <form id="wb1-login-form" class="login-form" autocomplete="off">
         <div class="login-fields">
           <label>Numéro de compte WB1
             <input id="wb1-acct" name="account" type="text" autocomplete="off" placeholder="Votre numéro de compte WB1" required>
           </label>
-          <label>Jeton d'accès
-            <input id="wb1-token" name="token" type="password" autocomplete="off" placeholder="Votre jeton d'accès" required>
+          <label>Jeton de référence
+            <input id="wb1-token" name="token" type="text" autocomplete="off" placeholder="Votre jeton de référence" required>
           </label>
         </div>
-        <button class="btn btn-primary" type="submit">Afficher mon compte</button>
+        <button class="btn btn-primary" type="submit">Afficher mon dossier</button>
         <p class="login-msg" id="wb1-login-msg" role="status"></p>
       </form>
       <div id="wb1-account-result" class="login-result" hidden></div>
@@ -379,7 +387,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
     </div>
     <div class="card" style="margin-top:16px">
       <h3 style="margin-top:0">Ce que cette page ne fait pas — et ne fera jamais semblant de faire</h3>
-      <p>Il n'y a ici ni formulaire d'inscription, ni liste d'attente, ni bouton de dépôt : WB1 ne peut pas encore ouvrir de compte. Le seul formulaire est la connexion client ci-dessus, qui transmet votre numéro de compte et votre jeton d'accès au serveur WB1 pour afficher votre compte, sans rien conserver sur cette page. Le dépôt d'un client se fera dans PayPal même — envoi au PayPal de Steve avec le numéro de compte WB1 indiqué — et cette page ne peut pas le vérifier : seul Steve peut le confirmer, dans son PayPal. Le jour où l'inscription ouvrira, elle se fera dans l'application officielle de WB1, après l'obtention de l'agrément — jamais via un lien reçu par courriel ou par message.</p>
+      <p>Il n'y a ici ni formulaire d'inscription, ni liste d'attente, ni bouton de dépôt : WB1 ne peut pas encore ouvrir de compte. Le seul formulaire est celui qui permet de retrouver un dossier, plus haut sur cette page : il transmet votre numéro de compte et votre jeton de référence au serveur WB1 pour afficher votre dossier, sans rien conserver sur cette page. Le dépôt d'un client se fera dans PayPal même — envoi au PayPal de Steve avec le numéro de compte WB1 indiqué — et cette page ne peut pas le vérifier : seul Steve peut le confirmer, dans son PayPal. Le jour où l'inscription ouvrira, elle se fera dans l'application officielle de WB1, après l'obtention de l'agrément — jamais via un lien reçu par courriel ou par message.</p>
     </div>
   </section>
 
@@ -433,7 +441,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
   <section id="confidentialite">
     <div class="sec-head"><span class="kicker">Confidentialité</span><h2>Vos données : le minimum, et jamais revendues</h2><p>WB1 est construite sur un principe simple : ne recueillir que ce qui est nécessaire au fonctionnement du compte, et ne jamais vendre ni céder les données des clients à des tiers à des fins publicitaires.</p></div>
     <div class="sec-list">
-      <div class="sec-item"><span class="num">01</span><div><h3>Le minimum de données, aucun suivi</h3><p>Cette page ne contient ni inscription, ni outil de suivi. Son seul formulaire est la connexion client : le numéro de compte et le jeton d'accès que vous y entrez sont envoyés directement au serveur WB1 pour afficher votre compte — cette page ne les conserve pas. Le dépôt d'un client se fait dans PayPal même, sous les règles de confidentialité de PayPal.</p></div></div>
+      <div class="sec-item"><span class="num">01</span><div><h3>Le minimum de données, aucun suivi</h3><p>Cette page ne contient ni inscription, ni outil de suivi. Son seul formulaire est celui qui permet de retrouver un dossier : le numéro de compte et le jeton de référence que vous y entrez sont envoyés directement au serveur WB1 pour afficher votre dossier — cette page ne les conserve pas. Le dépôt d'un client se fait dans PayPal même, sous les règles de confidentialité de PayPal.</p></div></div>
       <div class="sec-item"><span class="num">02</span><div><h3>Le numéro de compte WB1 suffit au suivi</h3><p>Pour relier un dépôt à un profil, WB1 utilise le numéro de compte WB1 indiqué par le client dans la note de son envoi PayPal. Aucune autre information n'est demandée avec le dépôt.</p></div></div>
       <div class="sec-item"><span class="num">03</span><div><h3>Les soldes restent privés</h3><p>Le solde et les fonds affichés sur un profil client WB1 ne sont visibles que par le titulaire du compte. Les courriels des payeurs et les identifiants de transaction PayPal ne sont jamais montrés à des tiers ni à d'autres clients.</p></div></div>
       <div class="sec-item"><span class="num">04</span><div><h3>Identité vérifiée, usage limité</h3><p>À l'ouverture d'un compte réel, l'identité sera vérifiée dans le cadre du programme KYC exigé par la réglementation. Ces informations serviront uniquement à la vérification, à la sécurité du compte et aux obligations légales — jamais à du marketing ni à de la revente.</p></div></div>
