@@ -51,6 +51,14 @@
 <p class="fame-pin-note">Proposition (en staging, à valider par Steve) : le jeton de référence ci-dessus est désormais masqué par défaut ; sa révélation exigera la double vérification (PIN 1 + PIN 2) une fois le pont entre les comptes courriel et les dossiers WB1 en place — la v1.3.35 ne le branche pas encore.</p>
 <div class="fame-pin-server-note" id="fame-pin-server-note" hidden><span>La double vérification par PIN n’est pas encore activée sur le serveur. Vos comptes et votre connexion actuelle restent disponibles.</span> <button class="fame-pin-btn fame-pin-btn-small" type="button" id="fame-pin-server-retry">Réessayer</button></div>
 <div id="fame-pin-account">
+<div class="fame-pin-panel" id="fame-pin-login">
+<h3 class="fame-pin-subtitle">Se connecter</h3>
+<label class="fame-pin-label" for="fame-pin-email">Courriel</label>
+<input class="fame-pin-input" id="fame-pin-email" type="email" autocomplete="email" placeholder="vous@exemple.ca">
+<label class="fame-pin-label" for="fame-pin-password">Mot de passe</label>
+<input class="fame-pin-input" id="fame-pin-password" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+<div class="fame-pin-actions"><button class="fame-pin-btn fame-pin-btn-primary" type="button" id="fame-pin-login-btn">Se connecter</button></div>
+</div>
 <div class="fame-pin-panel" id="fame-pin-create-account">
 <h3 class="fame-pin-subtitle">Créer mon compte</h3>
 <label class="fame-pin-label" for="fame-pin-email-new">Courriel</label>
@@ -61,14 +69,6 @@
 <input class="fame-pin-input" id="fame-pin-password-confirm" type="password" autocomplete="new-password" placeholder="Retapez votre mot de passe">
 <div class="fame-pin-actions"><button class="fame-pin-btn fame-pin-btn-primary" type="button" id="fame-pin-create-account-btn">Créer mon compte</button></div>
 <p class="fame-pin-note">Compte client : inscription libre. Les comptes « owner » (Steve) et « VIP » sont créés par l’administrateur.</p>
-</div>
-<div class="fame-pin-panel" id="fame-pin-login">
-<h3 class="fame-pin-subtitle">Se connecter</h3>
-<label class="fame-pin-label" for="fame-pin-email">Courriel</label>
-<input class="fame-pin-input" id="fame-pin-email" type="email" autocomplete="email" placeholder="vous@exemple.ca">
-<label class="fame-pin-label" for="fame-pin-password">Mot de passe</label>
-<input class="fame-pin-input" id="fame-pin-password" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
-<div class="fame-pin-actions"><button class="fame-pin-btn fame-pin-btn-primary" type="button" id="fame-pin-login-btn">Se connecter</button></div>
 </div>
 </div>
 <div id="fame-pin-forms" hidden>
