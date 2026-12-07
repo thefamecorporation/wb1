@@ -266,7 +266,7 @@
   function openLogin() {
     buildOverlay(); applyLabels(); mountPinSection();
     overlay.hidden = false;
-    var email = $("fame-pin-email-new") || $("fame-pin-email");
+    var email = $("fame-pin-email") || $("fame-pin-email-new");
     if (email) setTimeout(function () { try { email.focus(); } catch (e) {} }, 100);
   }
   function hideOverlay() { if (overlay) overlay.hidden = true; }
