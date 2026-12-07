@@ -1,5 +1,13 @@
 /* fame-pin.js — double vérification par PIN (2e facteur)
- * Module client partagé des 6 applications Fame Software + 4 portails (v1.1.0).
+ * Module client partagé des 6 applications Fame Software + 4 portails (v1.1.1).
+ *
+ * v1.1.1 (2026-12-07) : la connexion / création de compte (1er facteur)
+ *   ne dépend plus de la sonde PIN (/api/health). Avant, quand la sonde
+ *   échouait (enabled === false), refreshUI() masquait tout le panneau
+ *   compte et setBusy() désactivait « Créer mon compte » / « Se
+ *   connecter » : la boîte de connexion du gate n'affichait plus aucun
+ *   formulaire (Steve, Edge / Galaxy A07). Seuls les boutons et
+ *   panneaux PIN restent conditionnés par la sonde.
  *
  * v1.1.0 (2026-12-03, demande Steve 23:18 EST) : boîte flottante de
  * vérification des 2 PIN — la saisie des PIN 1 + PIN 2 se fait dans une
@@ -353,7 +361,19 @@
     }
   }
   function setBusy(busy) {
-    [els.createAccountBtn, els.loginBtn, els.setBtn, els.verifyBtn, els.resetBtn, els.elevateBtn].forEach(function (b) {
+    /* Correctif v1.1.1 (2026-12-07, Steve ne pouvait plus se connecter) :
+       la connexion et la création de compte (1er facteur, courriel +
+       mot de passe) ne dépendent JAMAIS de la sonde PIN (2e facteur).
+       Avant, quand la sonde /api/health échouait (enabled === false :
+       réseau mobile lent, serveur momentanément injoignable), ces deux
+       boutons étaient désactivés — et refreshUI() masquait en plus tout
+       le panneau compte : la boîte du gate n'affichait plus aucun
+       formulaire. Seuls les boutons PIN restent désactivés quand la
+       sonde dit que les PIN ne sont pas activés côté serveur. */
+    [els.createAccountBtn, els.loginBtn].forEach(function (b) {
+      if (b) b.disabled = !!busy;
+    });
+    [els.setBtn, els.verifyBtn, els.resetBtn, els.elevateBtn].forEach(function (b) {
       if (b) b.disabled = !!busy || enabled === false;
     });
     if (modalEls && modalEls.verifyBtn) modalEls.verifyBtn.disabled = !!busy || enabled === false || !!lockedUntil;
@@ -526,12 +546,15 @@
   function refreshUI() {
     var loggedIn = isLoggedIn();
     if (els.serverNote) els.serverNote.hidden = enabled !== false;
-    /* La connexion (courriel / mot de passe) et la creation de compte ne
-       dependent pas des PIN : elles restent disponibles meme quand la
-       double verification PIN n'est pas activee cote serveur
-       (enabled === false). Sinon la modale « Connexion requise » du gate
-       n'affiche plus aucun formulaire (que la note serveur). Seuls les
-       panneaux PIN restent conditionnes a la connexion et au serveur. */
+    /* Correctif v1.1.1 (2026-12-07) : le panneau compte (créer un compte
+       / se connecter) ne doit JAMAIS être masqué parce que la sonde PIN
+       a échoué (enabled === false). Avant, un seul échec de la sonde
+       /api/health suffisait à faire disparaître tout le formulaire de
+       la boîte de connexion du gate — Steve voyait seulement le message
+       « Vous n'êtes pas connecté » et les deux boutons, sans aucun champ
+       courriel / mot de passe. Seuls les panneaux PIN (créer / vérifier)
+       dépendent de la sonde, via pinSet, et la note serveur reste
+       affichée quand les PIN ne sont pas activés. */
     if (els.accountPanel) els.accountPanel.hidden = loggedIn;
     if (els.formsPanel) els.formsPanel.hidden = !loggedIn;
     if (els.loggedInLine) {
