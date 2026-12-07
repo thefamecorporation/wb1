@@ -361,7 +361,16 @@
             unlock(email); return "open";
           });
         }
-        if (res.status === 401 || res.status === 404) { var td = trusted(); if (td) { td.clearMirror(); td.noteLocked(); } lock(hadSession() ? "session-expired" : "session-invalid"); return "session-invalid"; }
+        if (res.status === 401 || res.status === 404) {
+          var td = trusted(); if (td) { td.clearMirror(); td.noteLocked(); }
+          /* Session rejetee par le serveur : on efface le jeton local avant
+             de verrouiller, sinon la modale n'affiche plus le formulaire
+             de connexion (fame-pin.js cache le panneau compte tant qu'un
+             jeton est present). Le miroir de l'appareil de confiance est
+             deja efface ci-dessus : pas de restauration du jeton. */
+          if (pin && pin.isLoggedIn && pin.isLoggedIn() && pin.logout) { try { pin.logout(); } catch (e) {} }
+          lock(hadSession() ? "session-expired" : "session-invalid"); return "session-invalid";
+        }
         lock("server-down"); return "server-down";
       })
       .catch(function () { verifiedOnce = true; lock("server-down"); return "server-down"; });
