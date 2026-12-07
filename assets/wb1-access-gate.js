@@ -189,12 +189,17 @@
     s.textContent =
       "#fame-login-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9970;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;box-sizing:border-box;overflow-y:auto}" +
       "#fame-login-modal-overlay[hidden]{display:none!important}" +
-      "#fame-login-modal-overlay .fame-login-modal{background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);border-radius:16px;max-width:460px;width:100%;padding:20px;box-sizing:border-box}" +
-      "#fame-login-modal-overlay .fame-login-modal h3{margin:0 0 8px;font-size:1.1rem}" +
-      "#fame-login-modal-overlay .fame-login-lede{color:var(--muted,#555);font-size:.92rem;margin:0 0 12px}" +
-      "#fame-login-modal-overlay .fame-login-status{color:#0e7c5b;font-size:.92rem;margin:0 0 12px;min-height:1.2em}" +
-      "#fame-login-modal-overlay .fame-login-status.error{color:#b3261e}" +
-      "#fame-login-modal-overlay #fame-pin{display:block!important;position:static!important;margin:0!important;max-width:none!important;width:100%!important;border:none!important;padding:0!important}" +
+      /* Boite compacte 340 px, style Zeta (Steve, 2026-12-07) : la section #fame-pin
+         EST la boite (fond noir, bordure rouge, coins coupes) ; le titre et le lede
+         du gate sont masques car repris par l'en-tete de la section. Logique inchangee. */
+      "#fame-login-modal-overlay .fame-login-modal{background:transparent;border:none;border-radius:0;max-width:340px;width:100%;padding:0;box-sizing:border-box}" +
+      "#fame-login-modal-overlay .fame-login-modal h3{display:none}" +
+      "#fame-login-modal-overlay .fame-login-lede{display:none}" +
+      "#fame-login-modal-overlay .fame-login-status{color:#c8cdd4;font-size:.88rem;margin:0 0 10px;min-height:1.2em;text-align:center}" +
+      "#fame-login-modal-overlay .fame-login-status.error{color:#ff6b6b}" +
+      "#fame-login-modal-overlay #fame-pin{display:block!important;position:static!important;margin:0!important;max-width:340px!important;width:100%!important}" +
+      "#fame-login-modal-overlay .fame-login-bigbtn{appearance:none;background:#101216;color:#f2f4f6;border:1px solid #2b2f36;border-radius:0;padding:9px 14px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}" +
+      "#fame-login-modal-overlay .fame-login-bigbtn-primary{background:#e53238;border-color:#e53238;color:#fff}" +
       "#fame-login-modal-overlay #fame-pin .fame-pin-title{display:none}" +
       "body.wb1-locked header,body.wb1-locked main,body.wb1-locked footer{pointer-events:none;opacity:.55}" +
       "body.wb1-locked #fame-login-modal-overlay{pointer-events:auto;opacity:1}";
