@@ -121,7 +121,32 @@
     lastActivityWrite = now;
     lsSet(LS_LAST_ACTIVITY, String(now));
   }
+
+  /* ---- appareil de confiance owner (FameOwnerDevice, Steve 2026-12-07) ----
+     Sur l'appareil de confiance enregistre (hash SHA-256 seulement, jamais
+     un identifiant en clair — IMEI / numero de serie illisibles par un
+     navigateur web), la session owner ne subit plus la deconnexion auto
+     1 h ni le refus « 2e connexion ». Les autres utilisateurs gardent
+     les regles inchangees. Le role reste decide par le serveur. */
+  var ownerTrustedSession = false; // role owner verifie + appareil de confiance, cette session
+  function ownerDeviceTrusted() {
+    try { return !!(window.FameOwnerDevice && window.FameOwnerDevice.isOwnerDevice()); } catch (e) { return false; }
+  }
+  /* Appelee par verify() quand le serveur a confirme le role : enregistre
+     l'appareil a la 1re connexion owner, puis met a jour le statut. */
+  function refreshOwnerTrust(role) {
+    try {
+      var od = window.FameOwnerDevice;
+      if (!od) { ownerTrustedSession = false; return; }
+      od.setOwnerSession(role === "owner");
+      if (role === "owner") od.maybeEnroll();
+      ownerTrustedSession = (role === "owner" && od.isTrustedDevice());
+    } catch (e) { ownerTrustedSession = false; }
+  }
+
   function sessionKeptExpired() {
+    /* Appareil de confiance owner : jamais de deconnexion auto 1 h. */
+    if (ownerDeviceTrusted()) return false;
     var last = readLastActivity();
     return last > 0 && (Date.now() - last) > SESSION_KEEP_MS;
   }
@@ -157,7 +182,7 @@
     heartbeatTimer = setInterval(function () {
       if (locked) { stopHeartbeat(); return; }
       var l = readLock();
-      if (l && l.email === email && l.tabId !== tabId) { refuseConcurrent(email); return; }
+      if (!ownerTrustedSession && l && l.email === email && l.tabId !== tabId) { refuseConcurrent(email); return; }
       claimLock(email);
     }, HEARTBEAT_MS);
   }
@@ -341,7 +366,7 @@
     if (!pin || !pin.isLoggedIn) return Promise.resolve("pending");
     if (!pin.isLoggedIn()) { lock("not-logged-in"); return Promise.resolve("need-login"); }
     var email = (pin.getEmail && pin.getEmail()) || "";
-    if (email && lockIsLiveFor(email)) { refuseConcurrent(email); return Promise.resolve("already-connected"); }
+    if (email && !ownerDeviceTrusted() && lockIsLiveFor(email)) { refuseConcurrent(email); return Promise.resolve("already-connected"); }
     var headers = (pin.authHeaders && pin.authHeaders()) || {};
     return fetch(SERVER + "/api/pin/status?email=" + encodeURIComponent(email), { headers: headers })
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); })
@@ -352,6 +377,8 @@
           refuseConcurrent(email); return "already-connected";
         }
         if (res.ok && res.data && typeof res.data.role === "string") {
+          refreshOwnerTrust(res.data.role);
+          if (ownerTrustedSession) { unlock(email); return "open"; }
           return confirmLock(email).then(function (owned) {
             if (!owned) { refuseConcurrent(email); return "already-connected"; }
             unlock(email); return "open";
