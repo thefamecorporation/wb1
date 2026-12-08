@@ -1,0 +1,36 @@
+{
+  "id": "wb1",
+  "name": "WB1",
+  "category": "application",
+  "url": "https://thefamecorporation.github.io/wb1/",
+  "tagline": {
+    "fr": "WB1 — Pas une banque : vos fonds restent chez PayPal.",
+    "en": "WB1 — Not a bank: your funds stay with PayPal."
+  },
+  "status": "en ligne",
+  "updatedAt": "2026-12-08T02:40:33Z",
+  "source": "Page en ligne vérifiée 8 déc. 2026 (tarifs en direct)",
+  "prices": [
+    {
+      "label": "Personnel",
+      "price": "4,99 $ CA/mois"
+    },
+    {
+      "label": "Entreprise",
+      "price": "19,99 $ CA/mois"
+    },
+    {
+      "label": "Premium",
+      "price": "24,99 $ CA/mois"
+    }
+  ],
+  "releases": [],
+  "counts": {},
+  "links": {},
+  "facts": {
+    "banque": "WB1 n'est pas une banque agréée, aucun dépôt accepté."
+  },
+  "generatedAt": "2026-12-08T03:15:00-05:00",
+  "dataPath": "assets/js/site-data.json",
+  "repo": "thefamecorporation/wb1"
+}
