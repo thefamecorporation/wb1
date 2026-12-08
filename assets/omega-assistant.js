@@ -1,5 +1,5 @@
 /**
- * OMEGA AI — Assistant intégré v1.0.0
+ * OMEGA AI — Assistant intégré v1.0.1
  * ---------------------------------------------------------------
  * Assistant, service client et soutien technique d'OMEGA AI,
  * intégré dans chaque application de l'écosystème Fame Software.
@@ -193,7 +193,7 @@
   /* Se cacher tant que le gate de connexion est affiché : l'assistant
      ne sert qu'aux utilisateurs connectés, comme le reste de l'app. */
   function gateVisible() {
-    var sels = ["#fame-login-modal-overlay", ".omega-access-gate", "[data-gate]", "#fame-pin"];
+    var sels = ["#fame-login-modal-overlay", "#zeta-login-modal-overlay", ".omega-access-gate", "[data-gate]", "#fame-pin"];
     return sels.some(function (s) {
       var el = document.querySelector(s);
       return el && el.offsetParent !== null && getComputedStyle(el).display !== "none";
@@ -296,7 +296,7 @@
 
   /* API publique : les applications peuvent auto-gérer via OMEGA AI. */
   window.OmegaAssistant = {
-    version: "1.0.0",
+    version: "1.0.1",
     app: cfg.app,
     open: function () { panel.hidden = false; if (!body.children.length) greet(); },
     ask: function (question) {
