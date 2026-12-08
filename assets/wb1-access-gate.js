@@ -279,6 +279,24 @@
     o.querySelector("#wb1-gate-close").textContent = t("close");
   }
 
+  /* Accueil sans connexion (2026-12-08) : la boite et le formulaire dossier
+     ne sont injectes qu'au clic « Se connecter » (ou a la reprise d'une
+     session active au chargement). */
+  var loginUIReady = false;
+  function ensureLoginUI() {
+    if (loginUIReady) return true;
+    var T = window.WB1LoginTemplates;
+    if (!T || !T.injectLoginUI) return false;
+    if (!T.injectLoginUI()) return false;
+    loginUIReady = true;
+    return true;
+  }
+  function requestLogin() {
+    ensureLoginUI();
+    lock("not-logged-in");
+  }
+  window.WB1RequestLogin = requestLogin;
+
   function mountPinSection() {
     pinSection = $("fame-pin");
     if (!pinSection) return;
@@ -294,6 +312,7 @@
   }
 
   function openLogin() {
+    ensureLoginUI();
     buildOverlay(); applyLabels(); mountPinSection();
     overlay.hidden = false;
     var email = $("fame-pin-email") || $("fame-pin-email-new");
@@ -323,6 +342,7 @@
 
   function lock(reason) {
     locked = true;
+    ensureLoginUI();
     stopHeartbeat();
     document.body.classList.add("wb1-locked");
     setControlsDisabled(true);
@@ -372,7 +392,10 @@
   function verify(openIfLocked) {
     var pin = pinApi();
     if (!pin || !pin.isLoggedIn) return Promise.resolve("pending");
-    if (!pin.isLoggedIn()) { lock("not-logged-in"); return Promise.resolve("need-login"); }
+    /* Accueil sans connexion (2026-12-08, Safe Browsing) : un visiteur anonyme
+       ne voit plus la boite automatiquement ; il reste sur l'accueil neutre
+       et clique « Se connecter » pour l'ouvrir (requestLogin). */
+    if (!pin.isLoggedIn()) { return Promise.resolve("need-login"); }
     var email = (pin.getEmail && pin.getEmail()) || "";
     if (email && lockIsLiveFor(email)) { refuseConcurrent(email); return Promise.resolve("already-connected"); }
     var headers = (pin.authHeaders && pin.authHeaders()) || {};
@@ -406,13 +429,13 @@
       .catch(function () { verifiedOnce = true; lock("server-down"); return "server-down"; });
   }
 
-  /* Ouverture : reprise sans clic tant que la session est active et que
-     l'heure sans utilisation n'est pas depassee ; boite de reconnexion
-     MANUELLE sinon (session connue mais plus active / delai d'1 h depasse
-     / deconnexion automatique) ; boite de connexion automatique pour un
-     visiteur jamais connecte. En mode reconnexion, AUCUNE verification
-     automatique n'est tentee : seul le clic « Se reconnecter » relance
-     la verification. */
+  /* Ouverture (accueil sans connexion, 2026-12-08) : reprise sans clic tant que
+     la session est active et que l'heure sans utilisation n'est pas depassee ;
+     boite de reconnexion MANUELLE sinon (session connue mais plus active /
+     delai d'1 h depasse / deconnexion automatique). Un visiteur jamais connecte
+     reste sur l'accueil neutre : aucune boite automatique, il clique
+     « Se connecter ». En mode reconnexion, AUCUNE verification automatique
+     n'est tentee : seul le clic « Se reconnecter » relance la verification. */
   function resumeOrReconnect() {
     var pin = pinApi();
     if (!pin || !pin.isLoggedIn) return;
@@ -429,6 +452,10 @@
   function start() {
     var td = trusted(); if (td) td.init({ app: APP }); // appareil de confiance : enregistrement + restauration du miroir de session
     buildOverlay(); applyLabels();
+    ensureLoginUI(); // session active : formulaire + boite presents sans boite affichee
+    document.querySelectorAll("[data-wb1-login]").forEach(function (btn) {
+      btn.addEventListener("click", function (ev) { ev.preventDefault(); requestLogin(); });
+    });
     var tries = 0;
     var timer = setInterval(function () {
       tries++;
