@@ -67,6 +67,31 @@
   var ACTIVITY_THROTTLE_MS = 30000;
   var lastActivityWrite = 0;
   var locked = true, verifiedOnce = false, overlay = null, pinSection = null, pinPlaceholder = null, reconnectMode = false;
+
+  /* Phase 0.1 (2026-12-08) — sondage PIN allege : plus de minuteur fixe
+     a 60 s vers le Worker (GET /api/pin/status). Onglet visible : la
+     verification serveur part sur activite seulement (au plus 1x / 5 min).
+     Onglet masque : 1 verification / 5 min. Trafic Worker divise par 5.
+     Le battement du verrou local (localStorage, 0 requete Worker) garde
+     son rythme : il ne depend pas du sondage. */
+  var VERIFY_IDLE_MS = 5 * 60 * 1000;       // 5 min : onglet inactif
+  var VERIFY_ACTIVE_MIN_MS = 5 * 60 * 1000; // 5 min : delai minimal entre 2 verifications sur activite
+  var lastServerVerifyAt = 0;               // horodatage de la derniere verification serveur
+
+  function periodicServerCheck() {
+    if (!verifiedOnce) return;
+    if (locked && reconnectMode) return; // boite manuelle : on attend le clic « Se reconnecter »
+    checkIdle();
+    if (window.FameTrustedDevice) FameTrustedDevice.maybeRefresh(); // appareil de confiance : rafraîchissement anticipé (404 tant que le backend ne l'offre pas)
+    if (!locked) { lastServerVerifyAt = Date.now(); verify(false); }
+  }
+
+  function serverCheckOnActivity() {
+    if (document.hidden || !verifiedOnce) return;
+    var now = Date.now();
+    if (now - lastServerVerifyAt < VERIFY_ACTIVE_MIN_MS) return;
+    periodicServerCheck();
+  }
   var tabId = "wb1-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
   var heartbeatTimer = null, refusalActive = false, autoLogoutPending = false;
   var STR = {
@@ -426,22 +451,23 @@
       if (document.hidden || !verifiedOnce) return;
       if (locked && reconnectMode) return; // boite manuelle : on attend le clic « Se reconnecter »
       checkIdle();
-      if (!locked) verify(false);
+      if (!locked) lastServerVerifyAt = Date.now(); verify(false);
     });
+        /* Phase 0.1 (2026-12-08) — sondage PIN allege : le minuteur fixe
+       a 60 s est remplace. Onglet visible : la verification serveur
+       part sur activite seulement (serverCheckOnActivity, au plus
+       1x / 5 min). Onglet masque : 1 verification / 5 min. */
     setInterval(function () {
-      if (!verifiedOnce) return;
-      if (locked && reconnectMode) return; // boite manuelle : on attend le clic « Se reconnecter »
-      checkIdle();
-      if (window.FameTrustedDevice) FameTrustedDevice.maybeRefresh(); // appareil de confiance : rafraîchissement anticipé (404 tant que le backend ne l'offre pas)
-      if (!locked) verify(false);
-    }, 60000);
+      if (!document.hidden) return; // onglet visible : l'activite pilote la verification
+      periodicServerCheck();
+    }, VERIFY_IDLE_MS);
     // Activite = clic, touche, envoi, navigation. On verifie d'abord
     // l'inactivite (deconnexion automatique a 1 h), puis on prolonge.
-    function onActivity() { checkIdle(); touchActivity(false); }
+    function onActivity() { checkIdle(); touchActivity(false); serverCheckOnActivity(); }
     document.addEventListener("pointerdown", onActivity);
     document.addEventListener("keydown", onActivity);
     document.addEventListener("hashchange", onActivity);
-    document.addEventListener("submit", function (ev) { if (locked) { ev.preventDefault(); ev.stopPropagation(); openLogin(); } else touchActivity(true); }, true);
+    document.addEventListener("submit", function (ev) { if (locked) { ev.preventDefault(); ev.stopPropagation(); openLogin(); } else { touchActivity(true); serverCheckOnActivity(); } }, true);
     // Session unique, meme navigateur : un autre onglet prend le verrou.
     window.addEventListener("storage", function (ev) {
       if (ev.key !== LS_LOCK || locked || !verifiedOnce) return;
@@ -451,7 +477,7 @@
     });
     window.addEventListener("pagehide", function () { releaseLock(); });
     var form = $("wb1-login-form");
-    if (form) form.addEventListener("submit", function (ev) { if (locked) { ev.preventDefault(); ev.stopPropagation(); openLogin(); } else touchActivity(true); }, true);
+    if (form) form.addEventListener("submit", function (ev) { if (locked) { ev.preventDefault(); ev.stopPropagation(); openLogin(); } else { touchActivity(true); serverCheckOnActivity(); } }, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
