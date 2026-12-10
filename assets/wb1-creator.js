@@ -42,6 +42,8 @@
  * Copier désactivé. Aucune messagerie n'est inventée : WB1 n'a pas
  * de fils de discussion ; la fiche renvoie seulement vers le profil
  * XchanGe du créateur.
+ * Pied daté + barre bleue (carte de référence JPG) rendus en bas de
+ * la fiche par ensureCardFooter() (textes fixes, FR/EN via t()).
  * FR + EN : data-fr/data-en dans le HTML, t() ici pour les textes
  * générés en JavaScript.
  */
@@ -181,6 +183,36 @@
     appsBox.appendChild(ul);
   }
 
+  /* --- Pied daté + barre bleue (carte de référence JPG) ---
+   * Pied : « Plan: Unlimited Free — Activated — December 9, 2026 ».
+   * Barre bleue : « The Fame Corporation • December 9, 2026 » /
+   * « One account • One @ • One code ». Textes fixes d'interface
+   * (date de la carte de référence) ; aucune donnée d'identité —
+   * l'identité vient toujours uniquement de GET /api/account/me/card.
+   * Créé une seule fois, rattaché à la fiche (masqué avec elle) ;
+   * le texte est reposé à chaque rendu (changement de langue). */
+  function ensureCardFooter() {
+    if (!card) return;
+    var f = document.getElementById('wb1-creator-footer');
+    if (!f) {
+      f = document.createElement('div');
+      f.id = 'wb1-creator-footer';
+      f.className = 'wb1-creator-footer';
+      f.innerHTML = '<p class="wb1-creator-footer-plan" id="wb1-creator-footer-plan"></p>'
+        + '<div class="wb1-creator-footer-bar" style="background:#1e50c8;color:#ffffff;text-align:center;padding:8px 10px;">'
+        + '<div class="wb1-creator-footer-bar-line" id="wb1-creator-footer-bar1"></div>'
+        + '<div class="wb1-creator-footer-bar-line" id="wb1-creator-footer-bar2"></div>'
+        + '</div>';
+      card.appendChild(f);
+    }
+    var plan = document.getElementById('wb1-creator-footer-plan');
+    var bar1 = document.getElementById('wb1-creator-footer-bar1');
+    var bar2 = document.getElementById('wb1-creator-footer-bar2');
+    if (plan) plan.textContent = t('Plan : Illimité gratuit — Activé — 9 décembre 2026', 'Plan: Unlimited Free — Activated — December 9, 2026');
+    if (bar1) bar1.textContent = t('The Fame Corporation • 9 décembre 2026', 'The Fame Corporation • December 9, 2026');
+    if (bar2) bar2.textContent = t('Un compte • Un @ • Un code', 'One account • One @ • One code');
+  }
+
   function showCreator(creator) {
     if (!card) return;
     card.hidden = false;
@@ -200,6 +232,7 @@
     if (emailEl) emailEl.textContent = emailOf(creator);
     if (copyBtn) copyBtn.disabled = false;
     renderApps(creator.apps);
+    ensureCardFooter();
   }
 
   function showCreatorUnavailable() {
@@ -213,6 +246,7 @@
     if (emailEl) emailEl.textContent = t('Indisponible pour le moment', 'Unavailable right now');
     if (copyBtn) copyBtn.disabled = true;
     renderApps(null);
+    ensureCardFooter();
   }
 
   function hideCreator() {
