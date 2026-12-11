@@ -1,0 +1,15 @@
+{
+  "site": "wb1",
+  "protocol": "Bunker v3.7",
+  "code": "{vmiKxhj` jd+L\\s{m2DCaiSv7_<QEqO{/%)a H/#~x7&&u#&e[N^1'0x1t|n%#/",
+  "codeLength": 64,
+  "codeRole": "Graine pré-inscrite au complet (sel public, séparation de domaine PBKDF2)",
+  "cycle": {
+    "seed": "code pré-inscrit, fixe par site (ce fichier)",
+    "dayCode": "HMAC-SHA-256(graine, \"AAAA-MM-JJ\" America/Toronto) — renouvelé chaque jour",
+    "activeCode": "HMAC-SHA-256(code du jour, horodatage en microsecondes) — évolue chaque microseconde",
+    "toleranceSeconds": 1
+  },
+  "engine": "ML-KEM-1024 (FIPS 203) + AES-256-GCM + PBKDF2-HMAC-SHA-256 (600000 itérations)",
+  "note": "Le code est un sel public par conception. Ne jamais le mettre dans le chat ni dans un document du créateur."
+}
