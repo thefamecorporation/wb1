@@ -143,4 +143,149 @@ if(btn&&panel&&overlay&&listBox){
   <span class="bunker-badge-line">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</span>
   <span class="bunker-badge-sub">Moteur: ML-KEM-1024 + ML-DSA-87 + AES-256-GCM + PBKDF2</span>
 </a>
+<!-- LOGIN-BOX-2026 START -->
+<style id="login-box-2026">
+/* LOGIN-BOX-2026 — boîte approuvée Steve 2026-12-11, couleurs du logo WB1 */
+#zeta-login-modal-overlay,#fame-login-modal-overlay,#zeta-landing,#xchange-landing{
+ background:
+  radial-gradient(900px 500px at 50% -10%,rgba(0,192,96,.35),transparent 60%),
+  radial-gradient(700px 500px at 85% 110%,rgba(0,192,96,.35),transparent 55%),
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+  #04060a!important;background-size:auto,auto,44px 44px,44px 44px,auto!important}
+.fame-login-modal,.zeta-login-modal,.zeta-login-frame,.fame-login-modal-frame{
+ position:relative;background:#08111e!important;color:#f2f4f6!important;
+ border:1px solid #00c060!important;border-radius:0!important;
+ clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px);
+ box-shadow:0 0 34px rgba(0,192,96,.35),inset 0 0 60px rgba(0,0,0,.55)!important;
+ max-width:460px!important;width:min(460px,94vw)!important;margin:auto;padding:30px 34px 22px!important;box-sizing:border-box}
+.fame-login-modal::before,.zeta-login-modal::before,.fame-login-modal-frame::before{
+ content:"";position:absolute;inset:9px;border:1px solid #00c060;opacity:.45;pointer-events:none;
+ clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px)}
+.fame-login-brand,.zeta-login-brand{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.fame-login-app,.zeta-login-app,.fame-login-name{font-size:1.55rem!important;font-weight:800;letter-spacing:.34em;text-transform:uppercase;text-align:center;color:#fff!important;margin:12px 0 2px!important}
+.fame-login-required,.zeta-login-required{color:#c49a3c!important;text-align:center;font-weight:700;letter-spacing:.06em}
+.fame-login-slogan,.zeta-login-slogan{color:#00c060!important;text-align:center}
+.fame-pin-label,.fame-login-label{display:block;text-align:left;margin:14px 0 5px;color:#dfe6ee}
+.fame-pin-field{display:flex;align-items:center;gap:8px;background:#0d1117;border:1px solid #00c060;border-radius:8px;padding:0 10px}
+.fame-pin-field .fame-pin-ico{color:#00c060;width:19px;height:19px;flex:none}
+.fame-pin-input,.fame-login-input{background:transparent!important;color:#fff!important;border:none!important;outline:none;width:100%;padding:12px 2px!important}
+.fame-pin-input::placeholder{color:#7d8896}
+#fame-pin-password-eye{background:none;border:none;color:#aeb9c6;cursor:pointer}
+input[type=checkbox]{accent-color:#c49a3c;width:17px;height:17px}
+#fame-pin-login-btn,.fame-login-bigbtn-primary,.zeta-landing-signin{
+ display:block;width:100%;margin:16px 0 4px;padding:15px!important;border:none!important;cursor:pointer;
+ background:linear-gradient(180deg,#00c060,#0e7c5b)!important;color:#ffffff!important;
+ font-weight:800!important;letter-spacing:.14em;text-transform:uppercase;font-size:1rem!important;
+ clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.lb-options{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:18px 0 8px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);text-align:left}
+.lb-options button{display:flex!important;align-items:center;gap:10px;background:none!important;border:none!important;color:#eef2f7!important;
+ font:inherit;font-size:.98rem;padding:9px 2px!important;cursor:pointer;text-align:left;width:auto!important;margin:0!important}
+.lb-options button:hover{color:#00c060!important}
+.lb-options .lb-ico{color:#00c060;width:21px;height:21px;flex:none;display:inline-flex}
+.lb-options .lb-ico svg{width:21px;height:21px}
+.fame-login-secure,.zeta-login-secure{font-size:clamp(.52rem,2.3vw,.66rem)!important;letter-spacing:0!important;white-space:nowrap;text-align:center;color:#9fb0c3!important;margin:14px 0 0!important}
+.fame-pin-server-note{font-size:.78rem;color:#9fb0c3;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:8px 10px;margin:10px 0}
+.lb-hidden{display:none!important}
+#zeta-login-modal-overlay,#fame-login-modal-overlay{align-items:center!important;overflow-y:auto}
+.fame-login-modal .fame-login-modal,.zeta-login-frame .zeta-login-modal,.fame-login-modal-frame .fame-login-modal,#fame-pin{background:transparent!important;border:none!important;box-shadow:none!important;clip-path:none!important;padding:0!important;margin:0!important;max-width:none!important;width:auto!important}
+.fame-login-modal .fame-login-modal::before,.zeta-login-frame .zeta-login-modal::before{display:none!important}
+.fame-pin-field .fame-pin-ico{position:static!important}
+.fame-pin-input,.fame-login-input{border:1px solid #00c060!important;border-radius:8px;background:#0d1117!important;padding:12px 14px!important;box-sizing:border-box}
+.fame-pin-field .fame-pin-input{border:none!important;background:transparent!important;padding:12px 2px!important}
+.lb-options button{text-decoration:none!important}
+#fame-pin .fame-login-secure{display:none!important}
+#fame-login-modal-overlay #fame-pin,#zeta-login-modal-overlay #fame-pin{border:none!important;box-shadow:none!important;background:transparent!important}
+#fame-pin-email{border:1px solid #00c060!important;border-radius:8px!important;background:#0d1117!important}
+.fame-pin-panel{border:none!important;background:transparent!important;box-shadow:none!important}
+.fame-pin-field{border:1px solid #00c060!important;border-radius:8px!important;background:#0d1117!important}
+.fame-login-modal button[id^="fame-login-btn-"]{background:none!important;border:none!important;color:#eef2f7!important;text-align:left;padding:9px 2px!important;cursor:pointer;font:inherit}
+.fame-login-modal button[id^="fame-login-btn-"]:hover{color:#00c060!important}
+</style>
+
+<script>
+/* LOGIN-BOX-2026 enhancer WB1 : options simplifiées dans le cadre, sous le bouton.
+   Ne crée aucun faux bouton : seules les actions réelles existantes sont déplacées. */
+(function(){
+"use strict";
+var ICONS={
+ inscription:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5"/><path d="M18.5 5v6M15.5 8h6"/></svg>',
+ motdepasse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16 7l3 3"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.4"/></svg>',
+ mespin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ empreinte:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1.5 6.5M9 14c0 3-.6 5-1.8 7M5.5 10.5A8 8 0 0 1 19 9M4 13c.2 2.5-.2 5-1.2 7.5M12 7.5A6.5 6.5 0 0 1 18.5 14c0 1.8-.2 3.4-.7 5"/></svg>',
+ beta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 3h4M11 3v6l-5.5 9A2.4 2.4 0 0 0 7.6 21h8.8a2.4 2.4 0 0 0 2.1-3L13 9V3"/></svg>',
+ vip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M4 18 3 8l6 4 3-7 3 7 6-4-1 10z"/></svg>',
+ omega:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="9" width="14" height="10" rx="2"/><path d="M12 9V4M12 4h.01"/><circle cx="9.5" cy="14" r=".6" fill="currentColor"/><circle cx="14.5" cy="14" r=".6" fill="currentColor"/></svg>'};
+var OPTS=[
+ {k:'inscription',fr:'Inscription',en:'Sign up',ids:['fame-pin-create-toggle'],re:/cr[ée]er un compte|create an account/i},
+ {k:'motdepasse',fr:'Mot de passe',en:'Password',ids:['zeta-gate-forgot-password','xchange-gate-forgot-password','wb1-gate-forgot-password'],re:/mot de passe oubli|forgot password/i},
+ {k:'pin',fr:'PIN',en:'PIN',ids:['zeta-gate-forgot-pin','xchange-gate-forgot-pin','wb1-gate-forgot-pin'],re:/pin oubli|forgot pin/i},
+ {k:'mespin',fr:'Mes PIN',en:'My PINs',ids:['fame-pin-open-modal-btn'],re:/v[ée]rifier mes pin|verify my pin/i},
+ {k:'empreinte',fr:'Empreinte',en:'Fingerprint',ids:['fame-login-btn-wa','fame-login-btn-fingerprint'],re:/empreinte|fingerprint/i},
+ {k:'beta',fr:'Bêta',en:'Beta',ids:['fame-login-btn-beta'],re:/b[êe]ta-testeur|beta tester/i},
+ {k:'vip',fr:'VIP',en:'VIP',ids:['fame-login-btn-vip'],re:/entrer vip|enter vip/i},
+ {k:'omega',fr:'OMEGA AI',en:'OMEGA AI',ids:['xchange-gate-omega-btn','zeta-help-btn'],cls:'fame-login-omegabtn',re:/omega ai/i}];
+function isEN(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
+function findBtn(o,panel){
+ for(var i=0;i<o.ids.length;i++){var e=document.getElementById(o.ids[i]);if(e)return e;}
+ if(o.cls){var c=panel.querySelector('.'+o.cls);if(c)return c;}
+ var bs=panel.querySelectorAll('button');
+ for(var j=0;j<bs.length;j++){if(o.re.test(bs[j].textContent||''))return bs[j];}
+ return null;}
+function enhance(){
+ var panels=document.querySelectorAll('.fame-login-modal,.zeta-login-modal,.zeta-login-frame');
+ var list=[].slice.call(panels);
+ var main=list.filter(function(pn){return pn.querySelector('#fame-pin-email');})[0]||list[0];
+ list.forEach(function(panel){
+  if(panel!==main)return;
+  /* aucun Passer */
+  panel.querySelectorAll('button').forEach(function(b){
+   if(/^\s*(passer|skip)\s*$/i.test(b.textContent||''))b.classList.add('lb-hidden');});
+  var grid=panel.querySelector('.lb-options');
+  if(!grid){
+   grid=document.createElement('div');grid.className='lb-options';
+   var primary=panel.querySelector('#fame-pin-login-btn')||panel.querySelector('.fame-login-bigbtn-primary');
+   if(primary&&primary.parentNode)primary.parentNode.insertBefore(grid,primary.nextSibling);
+   else panel.appendChild(grid);
+  }
+  OPTS.forEach(function(o){
+   var ex=grid.querySelector('[data-lb="'+o.k+'"]');
+   if(ex){var want=(isEN()?o.en:o.fr);var sp=ex.querySelector('span:last-child');if(!sp||sp.textContent!==want)
+     ex.innerHTML='<span class="lb-ico" aria-hidden="true">'+ICONS[o.k]+'</span><span>'+want+'</span>';return;}
+   var b=findBtn(o,panel);if(!b||b===grid)return;
+   b.setAttribute('data-lb',o.k);
+   b.setAttribute('aria-label',(b.textContent||'').trim());
+   b.innerHTML='<span class="lb-ico" aria-hidden="true">'+ICONS[o.k]+'</span><span>'+(isEN()?o.en:o.fr)+'</span>';
+   grid.appendChild(b);
+  });
+  /* reconnecter/déconnecter/fermer et pied après la grille, pied en dernier */
+  var tail=panel.querySelectorAll('#zeta-gate-reconnect,#xchange-gate-reconnect,#xchange-gate-logout,#wb1-gate-retry,.fame-login-secure,.zeta-login-secure');
+  tail.forEach(function(n){if(n.parentNode)grid.parentNode.insertBefore(n,grid.nextSibling);});
+  panel.querySelectorAll('button').forEach(function(b){
+   if(/^\s*(fermer|close)\s*$/i.test(b.textContent||'')&&b.parentNode&&!grid.contains(b))
+     grid.parentNode.insertBefore(b,grid.nextSibling);});
+  var foots=panel.querySelectorAll('.fame-login-secure,.zeta-login-secure');
+  foots.forEach(function(f,i){if(i<foots.length-1)f.classList.add('lb-hidden');});
+  panel.querySelectorAll('button').forEach(function(b){
+   if(/^\s*(fermer|close)\s*$/i.test(b.textContent||'')){b.style.height='auto';b.style.alignSelf='start';}});
+  var foot=panel.querySelector('.fame-login-secure,.zeta-login-secure');
+  if(foot&&foot.parentNode)foot.parentNode.appendChild(foot);
+  /* ordre du JPG */
+  OPTS.forEach(function(o){var b=grid.querySelector('[data-lb="'+o.k+'"]');if(b)grid.appendChild(b);});
+  /* pied de cadre si absent */
+  if(!panel.querySelector('.fame-login-secure,.zeta-login-secure')){
+   var f=document.createElement('p');f.className='fame-login-secure';
+   f.textContent='Encrypted Session • Quantum TLS 1.4 • Do not share your access credentials';
+   panel.appendChild(f);}
+ });
+}
+var t=null;
+function schedule(){clearTimeout(t);t=setTimeout(enhance,60);}
+new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
+})();
+</script>
+
+<!-- LOGIN-BOX-2026 END -->
 </body></html>
