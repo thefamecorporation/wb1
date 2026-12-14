@@ -32,3 +32,20 @@
 .fm26-app-menu .fm26-grid{margin:12px 0 0}
 .fm26-bottom button{background:none;border:0;font:inherit;text-align:center;font-size:12px;color:#cbd5e1;padding:2px 6px;cursor:pointer}
 .fm26-bottom button span{display:block;font-size:22px}
+
+/* WB1 noir vert blanc bleu, or en accent */
+.fm26{background:#020604;color:#ffffff}
+.fm26-head{border-bottom-color:#2196f3}
+.fm26-logo{color:#ffffff}.fm26-logo b{color:#d4af37}
+.fm26-secure,.fm26-muted,.fm26-note{color:#dbeafe}
+.fm26-panel,.fm26-app-menu{background:#04110b;border-color:#2196f3;box-shadow:0 0 18px rgba(0,200,83,.25)}
+.fm26-tile,.fm26-card{background:#020604;border-color:#1565c0;color:#ffffff}
+.fm26-tile span{color:#00c853}
+.fm26-tile.on{border-color:#d4af37;background:#061a10;box-shadow:0 0 20px rgba(33,150,243,.45)}
+.fm26-tile small{color:#d4af37}
+.fm26-row{border-top-color:#123524}
+.fm26-ask input{background:#020604;border-color:#2196f3;color:#ffffff}
+.fm26-ask button{background:#00c853;color:#ffffff}
+.fm26-full{border-color:#d4af37;color:#ffffff}
+.fm26-bottom{background:rgba(2,6,4,.97);border-top-color:#2196f3}
+.fm26-bottom a.on{color:#00c853}
