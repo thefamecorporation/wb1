@@ -61,5 +61,16 @@ else if(app==='zeta')Promise.all([get('/api/health'),get('/api/omega/infra/statu
  }).catch(function(){sec.querySelector('#apps-seq-body').textContent='Options indisponibles';});
 })();
 
+
+// kit3SevenAiRoles
+(function(){
+ var sec=document.createElement('section');sec.className='fm26-panel';
+ sec.innerHTML='<h2>Assistant 7 IA — rôles écosystème</h2><div class="fm26-actions">'
+ +[['OMEGA','orchestration, mémoire, gouvernance, symbiose, approbations'],['Alpha','recherche, publicité, marketing, sciences, technologies'],['Beta','images, vidéos, design, photographie, animation'],['Gamma','voix, audio, mastering, DJ, acoustique'],['Delta','marchés, mathématiques, administration, comptabilité, finance'],['Epsilon','tests, programmation, cybersécurité, données, qualité'],['Zeta','navigateurs, langues, écriture, plans, arts']]
+ .map(function(a){return '<a href="https://omegaai-fame.com/?assistant='+a[0].toLowerCase()+'" target="_blank" rel="noopener" title="'+a[1]+'">'+a[0]+' — '+a[1]+'</a>'}).join('')
+ +'</div><div class="fm26-note">Budget 0, aucun envoi automatique, interface OMEGA inchangée. Options de cette application hyperliées dans le panneau options.</div>';
+ el.appendChild(sec);
+})();
+
 el.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var q=el.querySelector('input').value.trim();el.querySelector('#fm26-answer').textContent=q?'Demande préparée localement : « '+q+' ». Ouvre le menu ☰ pour changer d’application.':'Écris une demande.'});
 })();
