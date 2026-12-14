@@ -40,5 +40,26 @@ else if(app==='wb1'||app==='famesoftware')get('/api/omega/commerce').then(functi
  ?[['Solde','— session PayPal requise'],['Commandes PayPal',d.counts.paypal_orders],['Abonnements',d.counts.subscriptions],['Revenu prouvé',d.first_revenue_proven_usd+' $'],['Facturation',d.billing_connected?'Connectée':'Non connectée']]
  :[['Applications','7 + OMEGA'],['Prix Bunker','Approuvés, vente autorisée'],['Commandes PayPal',d.counts.paypal_orders],['Revenu prouvé',d.first_revenue_proven_usd+' $'],['Facturation',d.billing_connected?'Connectée':'Non connectée']])}).catch(function(){rows([['Données','Indisponibles']])});
 else if(app==='zeta')Promise.all([get('/api/health'),get('/api/omega/infra/status')]).then(function(d){rows([['Connexion HTTPS','Active'],['Serveur','v'+d[0].version+' • '+d[0].status],['Infra écosystème',d[1].pct+' % • '+d[1].total+'/1600'],['Contrôles',d[1].snapshot.checks_ok+'/'+d[1].snapshot.checks_run],['VPN','Non revendiqué']])}).catch(function(){rows([['Zeta','État indisponible']])});
+
+// kit3AppsSequencePanel
+(function(){
+ if(!['relay','business-ultimum','zeta','wb1','xchange'].includes(app))return;
+ var dev=localStorage.getItem('apps-seq-device');if(!dev){dev='dev-'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('apps-seq-device',dev);}
+ var sec=document.createElement('section');sec.className='fm26-panel';sec.innerHTML='<h2>Assistant 7 IA — OMEGA Alpha Beta Gamma Delta Epsilon Zeta</h2><div class="fm26-actions">'+['OMEGA','Alpha','Beta','Gamma','Delta','Epsilon','Zeta'].map(function(a){return '<a href="https://omegaai-fame.com/?assistant='+a.toLowerCase()+'" target="_blank" rel="noopener">'+a+'</a>'}).join('')+'</div><div class="fm26-note">Assistants hyperliés aux options ci-dessous, budget 0, aucun envoi automatique, interface OMEGA inchangée.</div><h2>Options — rouge → orange → jaune → vert → bleu</h2><div id="apps-seq-body" class="fm26-muted">Chargement…</div>';
+ el.appendChild(sec);
+ var colors={red:'#ff3c3c',orange:'#ff8c00',yellow:'#ffdc00',green:'#00e678',blue:'#46a0ff'};
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ fetch(api+'/api/apps/options?app='+encodeURIComponent(app)).then(function(r){return r.json()}).then(function(d){
+  var b=sec.querySelector('#apps-seq-body');
+  b.innerHTML=d.options.map(function(o){return '<div class="fm26-row"><span style="color:'+colors[o.maturity]+'">● '+esc(o.name)+'</span><strong style="color:'+colors[o.maturity]+'">'+o.maturity+'</strong></div><div class="fm26-note">'+esc(o.proof)+(o.missing?' • Manquant: '+esc(o.missing):'')+'</div>'}).join('')
+  +'<form id="apps-seq-form"><label>Titre local <input name="title" required maxlength="120"></label><label>Détail <input name="body" maxlength="1000"></label><button type="submit">Enregistrer local seulement</button></form><div id="apps-seq-msg" class="fm26-note">Aucun envoi réel, aucun secret.</div>'
+  +'<div class="fm26-actions"><button type="button" id="apps-seq-dl">Download options JSON</button><label>Upload réglages <input id="apps-seq-up" type="file" accept=".json,application/json"></label></div>';
+  b.querySelector('#apps-seq-form').addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(e.target);
+   fetch(api+'/api/apps/item',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:app,device:dev,kind:'item',title:fd.get('title'),body:fd.get('body')})}).then(function(r){return r.json()}).then(function(r){b.querySelector('#apps-seq-msg').textContent=r.ok?'Enregistré local seulement, aucun envoi réel':'Refusé: '+r.error})});
+  b.querySelector('#apps-seq-dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d.downloads[app+'-options.json']],{type:'application/json'}));a.download=app+'-options.json';a.click()};
+  b.querySelector('#apps-seq-up').addEventListener('change',function(e){var file=e.target.files[0];if(!file)return;if(file.size>65536){alert('Fichier trop gros');return}file.text().then(function(t){try{JSON.parse(t);b.querySelector('#apps-seq-msg').textContent='Upload JSON validé localement, aucune connexion créée'}catch(_){b.querySelector('#apps-seq-msg').textContent='Upload refusé: JSON invalide'}})});
+ }).catch(function(){sec.querySelector('#apps-seq-body').textContent='Options indisponibles';});
+})();
+
 el.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var q=el.querySelector('input').value.trim();el.querySelector('#fm26-answer').textContent=q?'Demande préparée localement : « '+q+' ». Ouvre le menu ☰ pour changer d’application.':'Écris une demande.'});
 })();
